@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Termux Academy School",
+  "short_name": "Termux Academy",
+  "description": "Une école numérique pour apprendre l'informatique, Linux, Termux, la programmation, la cybersécurité et l'intelligence artificielle.",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#080d1c",
+  "theme_color": "#080d1c",
+  "categories": [
+    "education",
+    "technology"
+  ],
+  "prefer_related_applications": false
+}
