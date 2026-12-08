@@ -1,66 +1,50 @@
-/* =========================================
-   TERMUX ACADEMY SCHOOL
-   Fichier : navigation.js
-   Gestion de la navigation
-========================================= */
-
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  const menuButton = document.querySelector(
+    "#menuButton, .menu-toggle, [data-menu-toggle]"
+  );
 
-    // Sélection des éléments du menu
-    const menuToggle = document.querySelector(
-        ".menu-toggle, #menu-toggle, [data-menu-toggle]"
+  const navigation = document.querySelector(
+    "#navigation, .navigation, .nav-links, [data-navigation]"
+  );
+
+  if (!menuButton || !navigation) {
+    console.warn("TAS : menu ou navigation introuvable.");
+    return;
+  }
+
+  // Ouvrir ou fermer le menu
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("active");
+
+    menuButton.classList.toggle("active", isOpen);
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Fermer le menu" : "Ouvrir le menu"
     );
+  });
 
-    const navigation = document.querySelector(
-        ".nav-links, .navigation, #navigation, [data-navigation]"
-    );
+  // Fermer le menu après avoir sélectionné une page
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("active");
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    });
+  });
 
-    // Si le menu n'existe pas, on arrête proprement
-    if (!menuToggle || !navigation) {
-        return;
+  // Fermer le menu avec la touche Échap
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      navigation.classList.remove("active");
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
     }
-
-    // Ouverture et fermeture du menu mobile
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navigation.classList.toggle("active");
-
-        menuToggle.classList.toggle("active", isOpen);
-
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-        document.body.classList.toggle("menu-open", isOpen);
-    });
-
-    // Fermer le menu après avoir cliqué sur un lien
-    navigation.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navigation.classList.remove("active");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-            document.body.classList.remove("menu-open");
-        });
-    });
-
-    // Fermer le menu avec la touche Échap
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            navigation.classList.remove("active");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-            document.body.classList.remove("menu-open");
-        }
-    });
-
-    // Fermer le menu si l'écran devient grand
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) {
-            navigation.classList.remove("active");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-            document.body.classList.remove("menu-open");
-        }
-    });
+  });
 
 });
+     
