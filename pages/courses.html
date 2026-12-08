@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+
+    <title>Formations | Termux Academy School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        .courses-hero {
+            padding: 75px 20px 45px;
+            text-align: center;
+        }
+
+        .courses-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 15px;
+        }
+
+        .courses-hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #aab5ce;
+            line-height: 1.7;
+        }
+
+        .catalogue-controls {
+            max-width: 1100px;
+            margin: 20px auto 35px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .catalogue-controls input,
+        .catalogue-controls select {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 16px;
+            border: 1px solid #293653;
+            border-radius: 10px;
+            background: #111a2d;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .catalogue-controls input:focus,
+        .catalogue-controls select:focus {
+            outline: 2px solid #6685ff;
+        }
+
+        .catalogue-info {
+            max-width: 1100px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+            color: #aab5ce;
+        }
+
+        .categories-grid {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .category-card {
+            padding: 25px;
+            border: 1px solid #263450;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #121d34, #0c1426);
+            transition: transform .3s ease, border-color .3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            border-color: #6685ff;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .category-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .category-card p {
+            color: #aab5ce;
+            line-height: 1.6;
+            font-size: .94rem;
+            margin-bottom: 18px;
+        }
+
+        .category-level {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #202e50;
+            color: #b9c9ff;
+            font-size: .8rem;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 15px;
+            color: #aab5ce;
+        }
+
+        @media (max-width: 600px) {
+            .courses-hero {
+                padding-top: 50px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="../index.html" class="logo">
+            Termux Academy School
+        </a>
+
+        <button class="menu-button" id="menuButton"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="../index.html">Accueil</a>
+            <a href="courses.html" class="active-link">Formations</a>
+            <a href="about.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section class="courses-hero">
+        <h1>Explore nos formations</h1>
+
+        <p>
+            Développe tes compétences numériques progressivement,
+            de débutant à expert, grâce à des formations pratiques
+            en informatique, programmation, cybersécurité et intelligence artificielle.
+        </p>
+    </section>
+
+    <section class="catalogue-controls" aria-label="Recherche et filtres">
+
+        <input
+            type="search"
+            id="categorySearch"
+            placeholder="Rechercher une formation..."
+            aria-label="Rechercher une catégorie">
+
+        <select id="levelFilter" aria-label="Filtrer par niveau">
+            <option value="all">Tous les niveaux</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Intermédiaire">Intermédiaire</option>
+            <option value="Avancé">Avancé</option>
+        </select>
+
+    </section>
+
+    <p class="catalogue-info" id="catalogueInfo" aria-live="polite">
+        Chargement des catégories...
+    </p>
+
+    <section class="categories-grid" id="categoriesGrid">
+        <p class="empty-message">Chargement des formations...</p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>
+        © <span data-year>2026</span>
+        Termux Academy School.
+        Tous droits réservés.
+    </p>
+</footer>
+
+<script src="../data/categories.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script>
+    const grid = document.getElementById("categoriesGrid");
+    const searchInput = document.getElementById("categorySearch");
+    const levelFilter = document.getElementById("levelFilter");
+    const catalogueInfo = document.getElementById("catalogueInfo");
+
+    function displayCategories() {
+        const search = searchInput.value.trim().toLowerCase();
+        const level = levelFilter.value;
+
+        const categories = getAllCategories().filter(category => {
+            const matchesSearch =
+                category.name.toLowerCase().includes(search) ||
+                category.description.toLowerCase().includes(search);
+
+            const matchesLevel =
+                level === "all" ||
+                category.level === level;
+
+            return matchesSearch && matchesLevel;
+        });
+
+        catalogueInfo.textContent =
+            categories.length + " catégorie(s) trouvée(s)";
+
+        grid.innerHTML = "";
+
+        if (categories.length === 0) {
+            grid.innerHTML = `
+                <p class="empty-message">
+                    Aucune catégorie ne correspond à ta recherche.
+                </p>
+            `;
+            return;
+        }
+
+        categories.forEach(category => {
+            const card = document.createElement("article");
+            card.className = "category-card";
+
+            const icon = document.createElement("div");
+            icon.className = "category-icon";
+            icon.textContent = category.icon;
+
+            const title = document.createElement("h2");
+            title.textContent = category.name;
+
+            const description = document.createElement("p");
+            description.textContent = category.description;
+
+            const levelBadge = document.createElement("span");
+            levelBadge.className = "category-level";
+            levelBadge.textContent = category.level;
+
+            card.append(icon, title, description, levelBadge);
+            grid.appendChild(card);
+        });
+    }
+
+    searchInput.addEventListener("input", displayCategories);
+    levelFilter.addEventListener("change", displayCategories);
+
+    if (typeof getAllCategories === "function") {
+        displayCategories();
+    } else {
+        catalogueInfo.textContent = "Impossible de charger les catégories.";
+        grid.innerHTML = `
+            <p class="empty-message">
+                Vérifie la présence du fichier data/categories.js.
+            </p>
+        `;
+    }
+</script>
+
+</body>
+</html>
