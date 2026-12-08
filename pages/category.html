@@ -15,14 +15,27 @@
     <link rel="stylesheet" href="../css/animations.css">
 
     <style>
+        .breadcrumb {
+            max-width: 1050px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            color: #aab5ce;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #829bff;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
         .category-hero {
             padding: 75px 20px;
             text-align: center;
-            background: linear-gradient(
-                145deg,
-                #101d38,
-                #080d1b
-            );
+            background: linear-gradient(145deg, #101d38, #080d1b);
         }
 
         .category-icon {
@@ -57,7 +70,7 @@
         .category-content {
             max-width: 1050px;
             margin: auto;
-            padding: 65px 20px;
+            padding: 55px 20px 65px;
         }
 
         .category-content h2 {
@@ -100,14 +113,13 @@
             margin-top: 30px;
             padding: 13px 22px;
             border-radius: 9px;
-            background: linear-gradient(
-                100deg,
-                #397df5,
-                #7654e8
-            );
+            background: linear-gradient(100deg, #397df5, #7654e8);
             color: white;
             text-decoration: none;
             font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
         }
 
         .back-button:hover {
@@ -142,11 +154,16 @@
             }
 
             .category-content {
-                padding: 45px 18px;
+                padding: 40px 18px;
             }
 
             .category-content h2 {
                 font-size: 23px;
+            }
+
+            .back-button {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -182,6 +199,14 @@
 </header>
 
 <main>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Accueil</a>
+        /
+        <a href="courses.html">Formations</a>
+        /
+        <span id="breadcrumbTitle">Catégorie</span>
+    </div>
 
     <section id="categoryPage" hidden>
 
@@ -233,9 +258,12 @@
 
             </div>
 
-            <a href="courses.html" class="back-button">
+            <button
+                type="button"
+                class="back-button"
+                id="backToCategories">
                 ← Retour aux catégories
-            </a>
+            </button>
 
         </section>
 
@@ -272,7 +300,7 @@
 <script>
 "use strict";
 
-// Récupérer les éléments
+// Éléments de la page
 const categoryPage =
     document.getElementById("categoryPage");
 
@@ -290,6 +318,12 @@ const categoryLevel =
 
 const categoryIcon =
     document.getElementById("categoryIcon");
+
+const breadcrumbTitle =
+    document.getElementById("breadcrumbTitle");
+
+const backButton =
+    document.getElementById("backToCategories");
 
 // Icônes des catégories
 const iconMap = {
@@ -330,7 +364,7 @@ const parameters =
 const slug =
     parameters.get("slug");
 
-// Vérifier et afficher la catégorie
+// Afficher la catégorie
 if (
     slug &&
     typeof getCategoryBySlug === "function"
@@ -352,6 +386,9 @@ if (
         categoryIcon.textContent =
             iconMap[category.icon] || "📚";
 
+        breadcrumbTitle.textContent =
+            category.title;
+
         document.title =
             category.title + " | Termux Academy School";
 
@@ -368,7 +405,46 @@ if (
     categoryError.hidden = false;
 
 }
+
+// Retour intelligent au catalogue
+backButton.addEventListener("click", () => {
+
+    const previousPage = document.referrer;
+
+    let canGoBackToCatalogue = false;
+
+    if (previousPage) {
+
+        try {
+
+            const previousUrl =
+                new URL(previousPage);
+
+            canGoBackToCatalogue =
+                previousUrl.origin === window.location.origin &&
+                previousUrl.pathname.endsWith("/pages/courses.html");
+
+        } catch (error) {
+
+            canGoBackToCatalogue = false;
+
+        }
+
+    }
+
+    if (canGoBackToCatalogue && window.history.length > 1) {
+
+        window.history.back();
+
+    } else {
+
+        window.location.href = "courses.html";
+
+    }
+
+});
 </script>
 
 </body>
-</html>
+    </html>
+                
