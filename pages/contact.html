@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1c">
+
+    <meta name="description" content="Contactez Termux Academy School pour vos questions, suggestions et demandes d'informations.">
+
+    <title>Contact | Termux Academy School</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../icons/icon-192.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        .contact-section {
+            padding: 70px 5%;
+        }
+
+        .contact-intro {
+            max-width: 750px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .contact-card {
+            background: var(--card-bg, #111a30);
+            border: 1px solid var(--border, #263451);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .contact-card a {
+            color: #69a5ff;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-note {
+            max-width: 950px;
+            margin: 30px auto 0;
+            padding: 25px;
+            border-radius: 14px;
+            background: rgba(57, 133, 255, 0.08);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+
+        <a href="../index.html" class="logo">
+            <img src="../icons/icon-192.png" alt="Logo TAS">
+            <span>Termux Academy School</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuButton"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="../index.html">Accueil</a>
+            <a href="courses.html">Formations</a>
+            <a href="about.html">À propos</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+
+            <p class="hero-label">NOUS SOMMES À VOTRE ÉCOUTE</p>
+
+            <h1>
+                Contactez
+                <span>Termux Academy School</span>
+            </h1>
+
+            <p>
+                Une question, une suggestion ou une demande
+                d'information ? Nous sommes disponibles
+                pour échanger avec vous.
+            </p>
+
+            <a href="#contact-details" class="btn btn-primary">
+                Nos coordonnées
+            </a>
+
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact-details">
+
+        <div class="contact-intro">
+            <h2>Entrons en contact</h2>
+
+            <p>
+                Choisissez le moyen de communication
+                qui vous convient pour joindre
+                Termux Academy School.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <article class="contact-card">
+                <h3>WhatsApp</h3>
+
+                <p>
+                    Contactez directement le fondateur
+                    pour vos questions et demandes
+                    d'informations.
+                </p>
+
+                <a
+                    href="https://wa.me/2250103948244"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary">
+                    Écrire sur WhatsApp
+                </a>
+            </article>
+
+            <article class="contact-card">
+                <h3>Notre plateforme</h3>
+
+                <p>
+                    Explorez les formations, découvrez
+                    nos ressources et commencez votre
+                    apprentissage.
+                </p>
+
+                <a href="courses.html">
+                    Découvrir les formations
+                </a>
+            </article>
+
+            <article class="contact-card">
+                <h3>Suggestions et partenariats</h3>
+
+                <p>
+                    Vous souhaitez proposer une idée,
+                    contribuer au projet ou discuter
+                    d'un partenariat éducatif ?
+                </p>
+
+                <a
+                    href="https://wa.me/2250103948244?text=Bonjour%20Termux%20Academy%20School%2C%20je%20souhaite%20faire%20une%20proposition.">
+                    Envoyer une proposition
+                </a>
+            </article>
+
+            <article class="contact-card">
+                <h3>Assistance pédagogique</h3>
+
+                <p>
+                    Besoin d'informations sur les
+                    formations ou sur votre parcours
+                    d'apprentissage ?
+                </p>
+
+                <a
+                    href="https://wa.me/2250103948244?text=Bonjour%2C%20j'ai%20une%20question%20concernant%20les%20formations%20TAS.">
+                    Demander de l'aide
+                </a>
+            </article>
+
+        </div>
+
+        <div class="contact-note">
+            <h3>Notre engagement</h3>
+
+            <p>
+                Termux Academy School souhaite construire
+                une communauté éducative fondée sur
+                le partage des connaissances,
+                la collaboration et l'innovation.
+            </p>
+
+            <p>
+                Chaque suggestion constructive contribue
+                à améliorer notre plateforme.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+
+        <p>
+            © <span data-year>2026</span>
+            Termux Academy School.
+            Tous droits réservés.
+        </p>
+
+        <p>Apprendre aujourd'hui. Construire demain.</p>
+
+        <p>
+            <a href="../index.html">Accueil</a> |
+            <a href="courses.html">Formations</a> |
+            <a href="about.html">À propos</a>
+        </p>
+
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/language.js"></script>
+
+</body>
+      </html>
+  
