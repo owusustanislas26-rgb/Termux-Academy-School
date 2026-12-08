@@ -1,7 +1,7 @@
 "use strict";
 
-// Nouvelle version du cache
-const CACHE_NAME = "tas-cache-v3";
+// Version du cache
+const CACHE_NAME = "tas-cache-v4";
 
 // Fichiers essentiels de TAS
 const FILES_TO_CACHE = [
@@ -60,7 +60,6 @@ self.addEventListener("fetch", event => {
 
     const request = event.request;
 
-    // Ne pas intercepter les requêtes autres que GET
     if (request.method !== "GET") {
         return;
     }
@@ -72,7 +71,7 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // Gestion des pages
+    // Gestion des pages HTML
     if (request.mode === "navigate") {
 
         event.respondWith(
@@ -92,11 +91,39 @@ self.addEventListener("fetch", event => {
                 })
                 .catch(async () => {
 
-                    return (
-                        await caches.match(request) ||
-                        await caches.match("./index.html")
+                    // Retirer les paramètres de l'URL
+                    // Exemple : category.html?slug=python
+                    const cleanUrl = new URL(url.href);
+                    cleanUrl.search = "";
+                    cleanUrl.hash = "";
+
+                    // Chercher la page sans ses paramètres
+                    const cachedPage = await caches.match(
+                        cleanUrl.href
                     );
 
+                    if (cachedPage) {
+                        return cachedPage;
+                    }
+
+                    // En dernier recours, afficher l'accueil
+                    const homePage = await caches.match(
+                        new URL("./index.html", self.registration.scope).href
+                    );
+
+                    if (homePage) {
+                        return homePage;
+                    }
+
+                    return new Response(
+                        "Cette page n'est pas disponible hors connexion.",
+                        {
+                            status: 503,
+                            headers: {
+                                "Content-Type": "text/plain; charset=utf-8"
+                            }
+                        }
+                    );
                 })
         );
 
@@ -106,9 +133,7 @@ self.addEventListener("fetch", event => {
     // Gestion des autres fichiers
     event.respondWith(
         caches.match(request).then(cachedResponse => {
-
             return cachedResponse || fetch(request);
-
         })
     );
 
