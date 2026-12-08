@@ -454,13 +454,46 @@
                 (index * 0.04) + "s";
 
 
+            // Correspondance entre les icônes et les emojis
+            const iconMap = {
+                terminal: "📱",
+                server: "🖥️",
+                code: "💻",
+                network: "🌐",
+                monitor: "🖥️",
+                braces: "🧩",
+                palette: "🎨",
+                layout: "📐",
+                database: "🗄️",
+                plug: "🔌",
+                "git-branch": "🌿",
+                brain: "🧠",
+                laptop: "💻",
+                shield: "🛡️",
+                lock: "🔒",
+                bug: "🐞",
+                "shield-check": "🔐",
+                key: "🔑",
+                "brain-circuit": "🤖",
+                sparkles: "✨",
+                "chart-no-axes-combined": "📊",
+                cloud: "☁️",
+                bot: "🤖",
+                smartphone: "📱",
+                figma: "🎨",
+                megaphone: "📢",
+                "file-text": "📄",
+                rocket: "🚀"
+            };
+
+
             const icon =
                 document.createElement("div");
 
             icon.className = "category-icon";
 
             icon.textContent =
-                category.icon || "📚";
+                iconMap[category.icon] || "📚";
 
 
             const title =
