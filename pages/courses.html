@@ -13,6 +13,161 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        .courses-hero {
+            padding: 75px 20px 45px;
+            text-align: center;
+        }
+
+        .courses-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .courses-hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #aab5ce;
+            line-height: 1.7;
+        }
+
+        .hero-highlight {
+            color: #829bff;
+        }
+
+        .catalogue-controls {
+            max-width: 1100px;
+            margin: 20px auto 35px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .catalogue-controls input,
+        .catalogue-controls select {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 16px;
+            border: 1px solid #293653;
+            border-radius: 10px;
+            background: #111a2d;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .catalogue-controls input:focus,
+        .catalogue-controls select:focus {
+            outline: 2px solid #6685ff;
+        }
+
+        .catalogue-info {
+            max-width: 1100px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+            color: #aab5ce;
+        }
+
+        .categories-grid {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px 70px;
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .category-card {
+            padding: 25px;
+            border: 1px solid #263450;
+            border-radius: 16px;
+            background: linear-gradient(
+                145deg,
+                #121d34,
+                #0c1426
+            );
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+            animation: cardAppear .5s ease both;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            border-color: #6685ff;
+            box-shadow: 0 12px 30px #00000035;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .category-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .category-card p {
+            color: #aab5ce;
+            line-height: 1.6;
+            font-size: .94rem;
+            margin-bottom: 18px;
+        }
+
+        .category-level {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #202e50;
+            color: #b9c9ff;
+            font-size: .8rem;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 15px;
+            color: #aab5ce;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .courses-hero {
+                padding-top: 50px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .category-card {
+                animation: none;
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -114,7 +269,7 @@ const searchInput = document.getElementById("categorySearch");
 const levelFilter = document.getElementById("levelFilter");
 const catalogueInfo = document.getElementById("catalogueInfo");
 
-// Normalisation des textes pour faciliter la recherche
+// Normalisation des textes
 function normalizeText(value) {
     return String(value || "")
         .normalize("NFD")
@@ -123,28 +278,38 @@ function normalizeText(value) {
         .trim();
 }
 
-// Vérification du niveau
+// Déterminer les niveaux associés à une catégorie
+function getCategoryLevels(categoryLevel) {
+
+    const level = normalizeText(categoryLevel);
+    const levels = [];
+
+    if (level.includes("debutant")) {
+        levels.push("debutant");
+    }
+
+    if (level.includes("intermediaire")) {
+        levels.push("intermediaire");
+    }
+
+    if (level.includes("avance")) {
+        levels.push("avance");
+    }
+
+    return levels;
+}
+
+// Vérifier si une catégorie correspond au filtre
 function matchesLevel(categoryLevel, selectedLevel) {
 
     if (selectedLevel === "all") {
         return true;
     }
 
-    const level = normalizeText(categoryLevel);
+    const levels = getCategoryLevels(categoryLevel);
+    const selected = normalizeText(selectedLevel);
 
-    if (selectedLevel === "Débutant") {
-        return level.includes("debutant");
-    }
-
-    if (selectedLevel === "Intermédiaire") {
-        return level.includes("intermediaire");
-    }
-
-    if (selectedLevel === "Avancé") {
-        return level.includes("avance");
-    }
-
-    return true;
+    return levels.includes(selected);
 }
 
 // Correspondance des icônes avec les emojis
@@ -179,7 +344,7 @@ const iconMap = {
     rocket: "🚀"
 };
 
-// Affichage des catégories
+// Afficher les catégories
 function displayCategories() {
 
     if (typeof getAllCategories !== "function") {
@@ -285,4 +450,4 @@ displayCategories();
 
 </body>
     </html>
-    
+                                                           
