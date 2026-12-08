@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d1b">
 
-    <title>Formations | Termux Academy School</title>
+    <meta name="description" content="Explore les formations de Termux Academy School en informatique, programmation, cybersécurité et intelligence artificielle.">
+
+    <title>Nos formations | Termux Academy School</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
@@ -20,6 +23,7 @@
         .courses-hero h1 {
             font-size: clamp(2rem, 5vw, 3.5rem);
             margin-bottom: 15px;
+            color: #ffffff;
         }
 
         .courses-hero p {
@@ -27,6 +31,10 @@
             margin: auto;
             color: #aab5ce;
             line-height: 1.7;
+        }
+
+        .hero-highlight {
+            color: #829bff;
         }
 
         .catalogue-controls {
@@ -67,7 +75,10 @@
             margin: auto;
             padding: 0 20px 70px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
             gap: 22px;
         }
 
@@ -75,13 +86,24 @@
             padding: 25px;
             border: 1px solid #263450;
             border-radius: 16px;
-            background: linear-gradient(145deg, #121d34, #0c1426);
-            transition: transform .3s ease, border-color .3s ease;
+            background: linear-gradient(
+                145deg,
+                #121d34,
+                #0c1426
+            );
+
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+
+            animation: cardAppear .5s ease both;
         }
 
         .category-card:hover {
             transform: translateY(-7px);
             border-color: #6685ff;
+            box-shadow: 0 12px 30px #00000035;
         }
 
         .category-icon {
@@ -93,6 +115,7 @@
             font-size: 1.15rem;
             margin-bottom: 12px;
             color: #ffffff;
+            line-height: 1.5;
         }
 
         .category-card p {
@@ -118,6 +141,18 @@
             color: #aab5ce;
         }
 
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @media (max-width: 600px) {
             .courses-hero {
                 padding-top: 50px;
@@ -127,45 +162,83 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .category-card {
+                animation: none;
+                transition: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
 <header class="header">
+
     <div class="container">
+
         <a href="../index.html" class="logo">
             Termux Academy School
         </a>
 
-        <button class="menu-button" id="menuButton"
-                aria-label="Ouvrir le menu"
-                aria-expanded="false">
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
+
             ☰
+
         </button>
 
         <nav class="navigation" id="navigation">
-            <a href="../index.html">Accueil</a>
-            <a href="courses.html" class="active-link">Formations</a>
-            <a href="about.html">À propos</a>
-            <a href="contact.html">Contact</a>
+
+            <a href="../index.html">
+                Accueil
+            </a>
+
+            <a href="courses.html" class="active-link">
+                Formations
+            </a>
+
+            <a href="about.html">
+                À propos
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
         </nav>
+
     </div>
+
 </header>
 
 <main>
 
     <section class="courses-hero">
-        <h1>Explore nos formations</h1>
+
+        <h1>
+            Explore nos
+            <span class="hero-highlight">
+                formations
+            </span>
+        </h1>
 
         <p>
             Développe tes compétences numériques progressivement,
-            de débutant à expert, grâce à des formations pratiques
-            en informatique, programmation, cybersécurité et intelligence artificielle.
+            du niveau débutant au niveau expert, grâce à des
+            formations pratiques en informatique, programmation,
+            cybersécurité et intelligence artificielle.
         </p>
+
     </section>
 
-    <section class="catalogue-controls" aria-label="Recherche et filtres">
+    <section
+        class="catalogue-controls"
+        aria-label="Recherche et filtres">
 
         <input
             type="search"
@@ -173,31 +246,59 @@
             placeholder="Rechercher une formation..."
             aria-label="Rechercher une catégorie">
 
-        <select id="levelFilter" aria-label="Filtrer par niveau">
-            <option value="all">Tous les niveaux</option>
-            <option value="Débutant">Débutant</option>
-            <option value="Intermédiaire">Intermédiaire</option>
-            <option value="Avancé">Avancé</option>
+        <select
+            id="levelFilter"
+            aria-label="Filtrer par niveau">
+
+            <option value="all">
+                Tous les niveaux
+            </option>
+
+            <option value="Débutant">
+                Débutant
+            </option>
+
+            <option value="Intermédiaire">
+                Intermédiaire
+            </option>
+
+            <option value="Avancé">
+                Avancé
+            </option>
+
         </select>
 
     </section>
 
-    <p class="catalogue-info" id="catalogueInfo" aria-live="polite">
+    <p
+        class="catalogue-info"
+        id="catalogueInfo"
+        aria-live="polite">
+
         Chargement des catégories...
+
     </p>
 
-    <section class="categories-grid" id="categoriesGrid">
-        <p class="empty-message">Chargement des formations...</p>
+    <section
+        class="categories-grid"
+        id="categoriesGrid">
+
+        <p class="empty-message">
+            Chargement des formations...
+        </p>
+
     </section>
 
 </main>
 
 <footer class="footer">
+
     <p>
         © <span data-year>2026</span>
         Termux Academy School.
         Tous droits réservés.
     </p>
+
 </footer>
 
 <script src="../data/categories.js"></script>
@@ -205,77 +306,218 @@
 <script src="../js/navigation.js"></script>
 
 <script>
-    const grid = document.getElementById("categoriesGrid");
-    const searchInput = document.getElementById("categorySearch");
-    const levelFilter = document.getElementById("levelFilter");
-    const catalogueInfo = document.getElementById("catalogueInfo");
 
+    const grid =
+        document.getElementById("categoriesGrid");
+
+    const searchInput =
+        document.getElementById("categorySearch");
+
+    const levelFilter =
+        document.getElementById("levelFilter");
+
+    const catalogueInfo =
+        document.getElementById("catalogueInfo");
+
+
+    // Normaliser les textes pour faciliter la recherche
+    function normalizeText(value) {
+
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+
+    }
+
+
+    // Déterminer si une catégorie correspond au filtre
+    function matchesLevel(categoryLevel, selectedLevel) {
+
+        if (selectedLevel === "all") {
+            return true;
+        }
+
+        const level = normalizeText(categoryLevel);
+
+        if (selectedLevel === "Débutant") {
+            return level.includes("debutant");
+        }
+
+        if (selectedLevel === "Intermédiaire") {
+            return level.includes("intermediaire");
+        }
+
+        if (selectedLevel === "Avancé") {
+            return level.includes("avance");
+        }
+
+        return true;
+
+    }
+
+
+    // Afficher les catégories
     function displayCategories() {
-        const search = searchInput.value.trim().toLowerCase();
-        const level = levelFilter.value;
 
-        const categories = getAllCategories().filter(category => {
-            const matchesSearch =
-                category.name.toLowerCase().includes(search) ||
-                category.description.toLowerCase().includes(search);
+        if (typeof getAllCategories !== "function") {
 
-            const matchesLevel =
-                level === "all" ||
-                category.level === level;
+            catalogueInfo.textContent =
+                "Erreur de chargement des catégories.";
 
-            return matchesSearch && matchesLevel;
-        });
+            grid.innerHTML = `
+                <p class="empty-message">
+                    Le fichier data/categories.js
+                    est introuvable ou contient une erreur.
+                </p>
+            `;
+
+            return;
+
+        }
+
+        const search =
+            normalizeText(searchInput.value);
+
+        const selectedLevel =
+            levelFilter.value;
+
+        const allCategories =
+            getAllCategories();
+
+        const filteredCategories =
+            allCategories.filter(category => {
+
+                const name =
+                    category.title || category.name || "";
+
+                const description =
+                    category.description || "";
+
+                const searchableText =
+                    normalizeText(name + " " + description);
+
+                const matchesSearch =
+                    searchableText.includes(search);
+
+                const matchesSelectedLevel =
+                    matchesLevel(
+                        category.level,
+                        selectedLevel
+                    );
+
+                return (
+                    matchesSearch &&
+                    matchesSelectedLevel
+                );
+
+            });
+
 
         catalogueInfo.textContent =
-            categories.length + " catégorie(s) trouvée(s)";
+            filteredCategories.length +
+            " catégorie(s) trouvée(s) sur " +
+            allCategories.length;
+
 
         grid.innerHTML = "";
 
-        if (categories.length === 0) {
-            grid.innerHTML = `
-                <p class="empty-message">
-                    Aucune catégorie ne correspond à ta recherche.
-                </p>
-            `;
+
+        // Aucun résultat
+        if (filteredCategories.length === 0) {
+
+            const message =
+                document.createElement("p");
+
+            message.className = "empty-message";
+
+            message.textContent =
+                "Aucune catégorie ne correspond à ta recherche.";
+
+            grid.appendChild(message);
+
             return;
+
         }
 
-        categories.forEach(category => {
-            const card = document.createElement("article");
+
+        // Création des cartes
+        filteredCategories.forEach((category, index) => {
+
+            const card =
+                document.createElement("article");
+
             card.className = "category-card";
 
-            const icon = document.createElement("div");
+            card.style.animationDelay =
+                (index * 0.04) + "s";
+
+
+            const icon =
+                document.createElement("div");
+
             icon.className = "category-icon";
-            icon.textContent = category.icon;
 
-            const title = document.createElement("h2");
-            title.textContent = category.name;
+            icon.textContent =
+                category.icon || "📚";
 
-            const description = document.createElement("p");
-            description.textContent = category.description;
 
-            const levelBadge = document.createElement("span");
+            const title =
+                document.createElement("h2");
+
+            title.textContent =
+                category.title || category.name || "Formation";
+
+
+            const description =
+                document.createElement("p");
+
+            description.textContent =
+                category.description || "Découvrez cette formation.";
+
+
+            const levelBadge =
+                document.createElement("span");
+
             levelBadge.className = "category-level";
-            levelBadge.textContent = category.level;
 
-            card.append(icon, title, description, levelBadge);
+            levelBadge.textContent =
+                category.level || "Tous niveaux";
+
+
+            card.append(
+                icon,
+                title,
+                description,
+                levelBadge
+            );
+
             grid.appendChild(card);
+
         });
+
     }
 
-    searchInput.addEventListener("input", displayCategories);
-    levelFilter.addEventListener("change", displayCategories);
 
-    if (typeof getAllCategories === "function") {
-        displayCategories();
-    } else {
-        catalogueInfo.textContent = "Impossible de charger les catégories.";
-        grid.innerHTML = `
-            <p class="empty-message">
-                Vérifie la présence du fichier data/categories.js.
-            </p>
-        `;
-    }
+    // Recherche en temps réel
+    searchInput.addEventListener(
+        "input",
+        displayCategories
+    );
+
+
+    // Filtrage par niveau
+    levelFilter.addEventListener(
+        "change",
+        displayCategories
+    );
+
+
+    // Premier affichage
+    displayCategories();
+
+
 </script>
 
 </body>
