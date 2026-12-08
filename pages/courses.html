@@ -23,7 +23,7 @@
         .courses-hero h1 {
             font-size: clamp(2rem, 5vw, 3.5rem);
             margin-bottom: 15px;
-            color: #ffffff;
+            color: #fff;
         }
 
         .courses-hero p {
@@ -83,6 +83,7 @@
         }
 
         .category-card {
+            display: block;
             padding: 25px;
             border: 1px solid #263450;
             border-radius: 16px;
@@ -91,6 +92,8 @@
                 #121d34,
                 #0c1426
             );
+            text-decoration: none;
+            color: inherit;
             transition:
                 transform .3s ease,
                 border-color .3s ease,
@@ -104,6 +107,11 @@
             box-shadow: 0 12px 30px #00000035;
         }
 
+        .category-card:focus-visible {
+            outline: 3px solid #829bff;
+            outline-offset: 4px;
+        }
+
         .category-icon {
             font-size: 2rem;
             margin-bottom: 18px;
@@ -112,7 +120,7 @@
         .category-card h2 {
             font-size: 1.15rem;
             margin-bottom: 12px;
-            color: #ffffff;
+            color: #fff;
             line-height: 1.5;
         }
 
@@ -130,6 +138,14 @@
             background: #202e50;
             color: #b9c9ff;
             font-size: .8rem;
+        }
+
+        .category-open {
+            display: block;
+            margin-top: 18px;
+            color: #829bff;
+            font-size: .9rem;
+            font-weight: 600;
         }
 
         .empty-message {
@@ -232,7 +248,10 @@
 
     </section>
 
-    <p class="catalogue-info" id="catalogueInfo" aria-live="polite">
+    <p
+        class="catalogue-info"
+        id="catalogueInfo"
+        aria-live="polite">
         Chargement des catégories...
     </p>
 
@@ -278,7 +297,7 @@ function normalizeText(value) {
         .trim();
 }
 
-// Déterminer les niveaux associés à une catégorie
+// Déterminer les niveaux d'une catégorie
 function getCategoryLevels(categoryLevel) {
 
     const level = normalizeText(categoryLevel);
@@ -299,7 +318,7 @@ function getCategoryLevels(categoryLevel) {
     return levels;
 }
 
-// Vérifier si une catégorie correspond au filtre
+// Vérifier le niveau sélectionné
 function matchesLevel(categoryLevel, selectedLevel) {
 
     if (selectedLevel === "all") {
@@ -312,7 +331,7 @@ function matchesLevel(categoryLevel, selectedLevel) {
     return levels.includes(selected);
 }
 
-// Correspondance des icônes avec les emojis
+// Correspondance des icônes
 const iconMap = {
     terminal: "📱",
     server: "🖥️",
@@ -344,6 +363,58 @@ const iconMap = {
     rocket: "🚀"
 };
 
+// Créer une carte de catégorie cliquable
+function createCategoryCard(category, index) {
+
+    const card = document.createElement("a");
+
+    card.className = "category-card";
+
+    card.href =
+        "category.html?slug=" +
+        encodeURIComponent(category.slug);
+
+    card.setAttribute(
+        "aria-label",
+        "Ouvrir la catégorie " + category.title
+    );
+
+    card.style.animationDelay =
+        (index * 0.04) + "s";
+
+    const icon = document.createElement("div");
+    icon.className = "category-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = iconMap[category.icon] || "📚";
+
+    const title = document.createElement("h2");
+    title.textContent =
+        category.title || "Formation";
+
+    const description = document.createElement("p");
+    description.textContent =
+        category.description || "Découvrez cette formation.";
+
+    const levelBadge = document.createElement("span");
+    levelBadge.className = "category-level";
+    levelBadge.textContent =
+        category.level || "Tous niveaux";
+
+    const openLabel = document.createElement("span");
+    openLabel.className = "category-open";
+    openLabel.textContent = "Découvrir cette catégorie →";
+
+    card.append(
+        icon,
+        title,
+        description,
+        levelBadge,
+        openLabel
+    );
+
+    return card;
+}
+
 // Afficher les catégories
 function displayCategories() {
 
@@ -369,18 +440,17 @@ function displayCategories() {
 
     const filteredCategories = allCategories.filter(category => {
 
-        const name = category.title || category.name || "";
+        const name = category.title || "";
         const description = category.description || "";
 
         const searchableText =
             normalizeText(name + " " + description);
 
-        const matchesSearch = searchableText.includes(search);
+        const matchesSearch =
+            searchableText.includes(search);
 
-        const matchesSelectedLevel = matchesLevel(
-            category.level,
-            selectedLevel
-        );
+        const matchesSelectedLevel =
+            matchesLevel(category.level, selectedLevel);
 
         return matchesSearch && matchesSelectedLevel;
     });
@@ -405,49 +475,30 @@ function displayCategories() {
 
     filteredCategories.forEach((category, index) => {
 
-        const card = document.createElement("article");
-        card.className = "category-card";
-        card.style.animationDelay = (index * 0.04) + "s";
-
-        const icon = document.createElement("div");
-        icon.className = "category-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = iconMap[category.icon] || "📚";
-
-        const title = document.createElement("h2");
-        title.textContent =
-            category.title || category.name || "Formation";
-
-        const description = document.createElement("p");
-        description.textContent =
-            category.description || "Découvrez cette formation.";
-
-        const levelBadge = document.createElement("span");
-        levelBadge.className = "category-level";
-        levelBadge.textContent =
-            category.level || "Tous niveaux";
-
-        card.append(
-            icon,
-            title,
-            description,
-            levelBadge
-        );
+        const card = createCategoryCard(category, index);
 
         grid.appendChild(card);
+
     });
 }
 
 // Recherche en temps réel
-searchInput.addEventListener("input", displayCategories);
+searchInput.addEventListener(
+    "input",
+    displayCategories
+);
 
 // Filtrage par niveau
-levelFilter.addEventListener("change", displayCategories);
+levelFilter.addEventListener(
+    "change",
+    displayCategories
+);
 
 // Premier affichage
 displayCategories();
+
 </script>
 
 </body>
-    </html>
-                                                           
+            </html>
+    
