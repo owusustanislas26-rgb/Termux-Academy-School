@@ -1,135 +1,153 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d1c">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Termux Academy School</title>
+  <title>Termux Academy School | TAS</title>
 
-    <meta name="description" content="Apprenez l'informatique, la programmation, Linux et la cybersécurité avec Termux Academy School.">
+  <meta
+    name="description"
+    content="Apprenez Termux, Linux, la programmation, la cybersécurité et l'intelligence artificielle avec Termux Academy School."
+  >
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#080d1c">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/animations.css">
 </head>
 
 <body>
 
-    <header class="header">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">T</span>
-            <span>Termux Academy</span>
+  <header class="header">
+    <div class="container">
+
+      <a href="./index.html" class="logo">
+        <img
+          src="./icons/icon-192.png"
+          alt="Logo TAS"
+          width="45"
+          height="45"
+        >
+        <span>Termux Academy School</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuButton"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav class="navigation" id="navigation">
+        <a href="./index.html">Accueil</a>
+        <a href="./pages/courses.html">Formations</a>
+        <a href="./pages/about.html">À propos</a>
+        <a href="./pages/contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+
+        <p class="hero-label">Bienvenue dans ton école numérique</p>
+
+        <h1>
+          Apprends la technologie.
+          <span>Construis ton avenir.</span>
+        </h1>
+
+        <p>
+          Découvre l'informatique, Termux, Linux, la programmation,
+          la cybersécurité et l'intelligence artificielle.
+        </p>
+
+        <a href="./pages/courses.html" class="btn btn-primary">
+          Explorer les formations
         </a>
 
-        <nav class="navigation">
-            <a href="index.html">Accueil</a>
-            <a href="pages/courses.html">Formations</a>
-            <a href="pages/about.html">À propos</a>
-            <a href="pages/contact.html">Contact</a>
-        </nav>
+      </div>
+    </section>
 
-        <button class="menu-button" id="menuButton">
-            ☰
-        </button>
-    </header>
+    <section class="features">
+      <div class="container">
 
-    <main>
+        <h2>Apprends à ton rythme</h2>
 
-        <section class="hero">
-            <div class="hero-content">
+        <div class="features-grid">
 
-                <span class="hero-label">
-                    L'ÉCOLE DU NUMÉRIQUE DE DEMAIN
-                </span>
+          <article class="feature-card">
+            <h3>Formations pratiques</h3>
+            <p>
+              Progresse grâce à des cours structurés,
+              des exercices et des projets.
+            </p>
+          </article>
 
-                <h1>
-                    Construisez votre avenir
-                    <span>dans le numérique.</span>
-                </h1>
+          <article class="feature-card">
+            <h3>Nova IA</h3>
+            <p>
+              Un assistant pédagogique pour t'aider
+              à comprendre les notions techniques.
+            </p>
+          </article>
 
-                <p>
-                    Apprenez la programmation, la cybersécurité,
-                    l'intelligence artificielle et bien plus encore,
-                    grâce à des formations progressives et pratiques.
-                </p>
+          <article class="feature-card">
+            <h3>Apprentissage hors connexion</h3>
+            <p>
+              Consulte les ressources déjà mises en cache
+              même sans connexion Internet.
+            </p>
+          </article>
 
-                <div class="hero-buttons">
-                    <a href="pages/courses.html" class="btn-primary">
-                        Découvrir les formations
-                    </a>
+        </div>
 
-                    <a href="pages/about.html" class="btn-secondary">
-                        Découvrir notre école
-                    </a>
-                </div>
+      </div>
+    </section>
 
-            </div>
+  </main>
 
-            <div class="hero-visual">
-                <div class="visual-card">
-                    <span class="code-icon">&lt;/&gt;</span>
-                    <h2>Apprendre.</h2>
-                    <h2>Pratiquer.</h2>
-                    <h2>Réussir.</h2>
-                    <p>Votre parcours commence ici.</p>
-                </div>
-            </div>
-        </section>
+  <footer class="footer">
+    <div class="container">
+      <p>
+        © <span data-year></span> Termux Academy School.
+        Tous droits réservés.
+      </p>
+    </div>
+  </footer>
 
-        <section class="features">
+  <script src="./js/app.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/language.js"></script>
 
-            <div class="section-heading">
-                <span>NOTRE ENGAGEMENT</span>
-                <h2>Apprendre autrement</h2>
-                <p>
-                    Une plateforme conçue pour rendre
-                    les compétences numériques accessibles à tous.
-                </p>
-            </div>
-
-            <div class="feature-grid">
-
-                <article class="feature-card">
-                    <div class="feature-icon">01</div>
-                    <h3>Formations progressives</h3>
-                    <p>
-                        Des parcours adaptés aux débutants
-                        comme aux apprenants avancés.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">02</div>
-                    <h3>Apprentissage pratique</h3>
-                    <p>
-                        Des exercices et des projets pour
-                        développer de véritables compétences.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">03</div>
-                    <h3>Nova IA</h3>
-                    <p>
-                        Un assistant pédagogique intelligent
-                        pour accompagner votre apprentissage.
-                    </p>
-                </article>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <p>
-            © 2026 Termux Academy School.
-            Tous droits réservés.
-        </p>
-    </footer>
-
-    <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .then(() => {
+            console.log("TAS : Service Worker activé.");
+          })
+          .catch((error) => {
+            console.error(
+              "Erreur Service Worker :",
+              error
+            );
+          });
+      });
+    }
+  </script>
 
 </body>
-          </html>
-          
+</html>
