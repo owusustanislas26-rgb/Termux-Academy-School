@@ -67,7 +67,10 @@
             margin: auto;
             padding: 0 20px 70px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
             gap: 22px;
         }
 
@@ -75,8 +78,13 @@
             padding: 25px;
             border: 1px solid #263450;
             border-radius: 16px;
-            background: linear-gradient(145deg, #121d34, #0c1426);
-            transition: transform .3s ease, border-color .3s ease;
+            background: linear-gradient(
+                145deg,
+                #121d34,
+                #0c1426
+            );
+            transition: transform .3s ease,
+                        border-color .3s ease;
         }
 
         .category-card:hover {
@@ -85,8 +93,16 @@
         }
 
         .category-icon {
-            font-size: 2rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 18px;
+            border-radius: 12px;
+            background: #202e50;
+            color: #91aaff;
+            font-size: 25px;
         }
 
         .category-card h2 {
@@ -134,38 +150,49 @@
 
 <header class="header">
     <div class="container">
+
         <a href="../index.html" class="logo">
             Termux Academy School
         </a>
 
-        <button class="menu-button" id="menuButton"
-                aria-label="Ouvrir le menu"
-                aria-expanded="false">
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
             ☰
         </button>
 
         <nav class="navigation" id="navigation">
             <a href="../index.html">Accueil</a>
-            <a href="courses.html" class="active-link">Formations</a>
+            <a href="courses.html" class="active-link">
+                Formations
+            </a>
             <a href="about.html">À propos</a>
             <a href="contact.html">Contact</a>
         </nav>
+
     </div>
 </header>
 
 <main>
 
     <section class="courses-hero">
+
         <h1>Explore nos formations</h1>
 
         <p>
             Développe tes compétences numériques progressivement,
             de débutant à expert, grâce à des formations pratiques
-            en informatique, programmation, cybersécurité et intelligence artificielle.
+            en informatique, programmation, cybersécurité
+            et intelligence artificielle.
         </p>
+
     </section>
 
-    <section class="catalogue-controls" aria-label="Recherche et filtres">
+    <section
+        class="catalogue-controls"
+        aria-label="Recherche et filtres">
 
         <input
             type="search"
@@ -173,21 +200,40 @@
             placeholder="Rechercher une formation..."
             aria-label="Rechercher une catégorie">
 
-        <select id="levelFilter" aria-label="Filtrer par niveau">
+        <select
+            id="levelFilter"
+            aria-label="Filtrer par niveau">
+
             <option value="all">Tous les niveaux</option>
             <option value="Débutant">Débutant</option>
-            <option value="Intermédiaire">Intermédiaire</option>
-            <option value="Avancé">Avancé</option>
+            <option value="Débutant à avancé">
+                Débutant à avancé
+            </option>
+            <option value="Intermédiaire à avancé">
+                Intermédiaire à avancé
+            </option>
+
         </select>
 
     </section>
 
-    <p class="catalogue-info" id="catalogueInfo" aria-live="polite">
+    <p
+        class="catalogue-info"
+        id="catalogueInfo"
+        aria-live="polite">
+
         Chargement des catégories...
+
     </p>
 
-    <section class="categories-grid" id="categoriesGrid">
-        <p class="empty-message">Chargement des formations...</p>
+    <section
+        class="categories-grid"
+        id="categoriesGrid">
+
+        <p class="empty-message">
+            Chargement des formations...
+        </p>
+
     </section>
 
 </main>
@@ -205,79 +251,112 @@
 <script src="../js/navigation.js"></script>
 
 <script>
-    const grid = document.getElementById("categoriesGrid");
-    const searchInput = document.getElementById("categorySearch");
-    const levelFilter = document.getElementById("levelFilter");
-    const catalogueInfo = document.getElementById("catalogueInfo");
+"use strict";
 
-    function displayCategories() {
-        const search = searchInput.value.trim().toLowerCase();
-        const level = levelFilter.value;
+const grid = document.getElementById("categoriesGrid");
+const searchInput = document.getElementById("categorySearch");
+const levelFilter = document.getElementById("levelFilter");
+const catalogueInfo = document.getElementById("catalogueInfo");
 
-        const categories = getAllCategories().filter(category => {
-            const matchesSearch =
-                category.name.toLowerCase().includes(search) ||
-                category.description.toLowerCase().includes(search);
+function displayCategories() {
 
-            const matchesLevel =
-                level === "all" ||
-                category.level === level;
+    const search = searchInput.value
+        .trim()
+        .toLowerCase();
 
-            return matchesSearch && matchesLevel;
-        });
+    const level = levelFilter.value;
 
-        catalogueInfo.textContent =
-            categories.length + " catégorie(s) trouvée(s)";
+    const categories = getAllCategories().filter(category => {
 
-        grid.innerHTML = "";
+        const matchesSearch =
+            category.title.toLowerCase().includes(search) ||
+            category.description.toLowerCase().includes(search);
 
-        if (categories.length === 0) {
-            grid.innerHTML = `
-                <p class="empty-message">
-                    Aucune catégorie ne correspond à ta recherche.
-                </p>
-            `;
-            return;
-        }
+        const matchesLevel =
+            level === "all" ||
+            category.level === level;
 
-        categories.forEach(category => {
-            const card = document.createElement("article");
-            card.className = "category-card";
+        return matchesSearch && matchesLevel;
+    });
 
-            const icon = document.createElement("div");
-            icon.className = "category-icon";
-            icon.textContent = category.icon;
+    catalogueInfo.textContent =
+        categories.length + " catégorie(s) trouvée(s)";
 
-            const title = document.createElement("h2");
-            title.textContent = category.name;
+    grid.innerHTML = "";
 
-            const description = document.createElement("p");
-            description.textContent = category.description;
+    if (categories.length === 0) {
 
-            const levelBadge = document.createElement("span");
-            levelBadge.className = "category-level";
-            levelBadge.textContent = category.level;
+        const message = document.createElement("p");
 
-            card.append(icon, title, description, levelBadge);
-            grid.appendChild(card);
-        });
+        message.className = "empty-message";
+        message.textContent =
+            "Aucune catégorie ne correspond à ta recherche.";
+
+        grid.appendChild(message);
+
+        return;
     }
 
-    searchInput.addEventListener("input", displayCategories);
-    levelFilter.addEventListener("change", displayCategories);
+    categories.forEach(category => {
 
-    if (typeof getAllCategories === "function") {
-        displayCategories();
-    } else {
-        catalogueInfo.textContent = "Impossible de charger les catégories.";
-        grid.innerHTML = `
-            <p class="empty-message">
-                Vérifie la présence du fichier data/categories.js.
-            </p>
-        `;
-    }
+        const card = document.createElement("article");
+        card.className = "category-card";
+
+        const icon = document.createElement("div");
+        icon.className = "category-icon";
+        icon.textContent = "⌘";
+        icon.setAttribute("aria-hidden", "true");
+
+        const title = document.createElement("h2");
+        title.textContent = category.title;
+
+        const description = document.createElement("p");
+        description.textContent = category.description;
+
+        const levelBadge = document.createElement("span");
+        levelBadge.className = "category-level";
+        levelBadge.textContent = category.level;
+
+        card.append(
+            icon,
+            title,
+            description,
+            levelBadge
+        );
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+searchInput.addEventListener("input", displayCategories);
+
+levelFilter.addEventListener("change", displayCategories);
+
+if (typeof getAllCategories === "function") {
+
+    displayCategories();
+
+} else {
+
+    catalogueInfo.textContent =
+        "Impossible de charger les catégories.";
+
+    grid.innerHTML = "";
+
+    const message = document.createElement("p");
+
+    message.className = "empty-message";
+
+    message.textContent =
+        "Vérifie la présence du fichier data/categories.js.";
+
+    grid.appendChild(message);
+
+}
 </script>
 
 </body>
-            </html>
+    </html>
     
