@@ -1,84 +1,89 @@
-const CACHE_NAME = "tas-cache-v1";
+"use strict";
+
+const CACHE_NAME = "tas-cache-v2";
 
 const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./css/style.css",
-  "./css/responsive.css",
-  "./css/animations.css",
-  "./js/app.js",
-  "./js/navigation.js",
-  "./js/language.js",
-  "./data/categories.js",
-  "./pages/courses.html",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+    "./",
+    "./index.html",
+    "./manifest.json",
+
+    "./css/style.css",
+    "./css/responsive.css",
+    "./css/animations.css",
+
+    "./js/app.js",
+    "./js/navigation.js",
+    "./js/language.js",
+
+    "./data/categories.js",
+
+    "./pages/courses.html",
+    "./pages/about.html",
+    "./pages/contact.html",
+
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
 
-// Installation et mise en cache des fichiers essentiels
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(FILES_TO_CACHE))
-      .then(() => self.skipWaiting())
-  );
+// INSTALLATION
+self.addEventListener("install", event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(FILES_TO_CACHE))
+            .then(() => self.skipWaiting())
+    );
 });
 
-// Activation et suppression des anciens caches
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames
-            .filter((name) => name !== CACHE_NAME)
-            .map((name) => caches.delete(name))
+// ACTIVATION
+self.addEventListener("activate", event => {
+    event.waitUntil(
+        caches.keys().then(cacheNames =>
+            Promise.all(
+                cacheNames
+                    .filter(name => name !== CACHE_NAME)
+                    .map(name => caches.delete(name))
+            )
+        ).then(() => self.clients.claim())
+    );
+});
+
+// GESTION DES REQUÊTES
+self.addEventListener("fetch", event => {
+    const request = event.request;
+
+    if (request.method !== "GET") return;
+
+    const url = new URL(request.url);
+
+    if (url.origin !== self.location.origin) return;
+
+    if (request.mode === "navigate") {
+        event.respondWith(
+            fetch(request)
+                .then(response => {
+                    if (response.ok) {
+                        const copy = response.clone();
+
+                        caches.open(CACHE_NAME)
+                            .then(cache => cache.put(request, copy));
+                    }
+
+                    return response;
+                })
+                .catch(async () => {
+                    return (
+                        await caches.match(request) ||
+                        await caches.match("./index.html")
+                    );
+                })
         );
-      })
-      .then(() => self.clients.claim())
-  );
-});
 
-// Gestion des requêtes
-self.addEventListener("fetch", (event) => {
-  const request = event.request;
+        return;
+    }
 
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  if (url.origin !== self.location.origin) return;
-
-  // Navigation : réseau d'abord, cache en secours
-  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME)
-              .then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          return (
-            await caches.match(request)
-          ) || (
-            await caches.match("./index.html")
-          );
+        caches.match(request).then(cachedResponse => {
+            return cachedResponse || fetch(request);
         })
     );
-    return;
-  }
-
-  // Autres fichiers : cache d'abord
-  event.respondWith(
-    caches.match(request)
-      .then((cachedResponse) => {
-        return cachedResponse || fetch(request);
-      })
-  );
 });
-  
