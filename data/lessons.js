@@ -1,335 +1,389 @@
 "use strict";
 
-/*
-=========================================
-TERMUX ACADEMY SCHOOL
-Fichier : data/lessons.js
-Contenu pédagogique des leçons
-=========================================
-*/
+/* =========================================
+   TERMUX ACADEMY SCHOOL
+   Fichier : data/lessons.js
+   Contenu pédagogique des leçons
+========================================= */
 
 const lessons = [
     {
         id: "termux-001-l01",
         courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
         title: "Qu'est-ce que Termux ?",
-        duration: "30 min",
-        type: "theorie",
+        duration: "30 minutes",
 
         introduction:
-            "Bienvenue dans cette première leçon. Tu vas découvrir Termux, comprendre son fonctionnement et apprendre pourquoi cet outil est particulièrement intéressant pour travailler avec l'informatique directement depuis un téléphone Android.",
+            "Bienvenue dans cette première leçon. Tu vas découvrir Termux, comprendre son utilité et apprendre pourquoi cet outil est important pour programmer et travailler dans un environnement Linux depuis Android.",
 
         objectives: [
             "Définir Termux avec des mots simples.",
-            "Comprendre la différence entre une application classique et un terminal.",
+            "Comprendre le rôle d'un terminal.",
             "Découvrir les possibilités offertes par Termux.",
-            "Comprendre les notions de commande, paquet et répertoire.",
-            "Identifier les précautions à prendre lorsqu'on utilise un terminal."
+            "Identifier les domaines dans lesquels Termux est utilisé.",
+            "Comprendre les précautions à prendre lors de son utilisation."
         ],
 
         sections: [
             {
                 heading: "1. Définition de Termux",
                 paragraphs: [
-                    "Termux est une application Android qui fournit un environnement de terminal et un environnement Linux en espace utilisateur. Elle permet d'utiliser des outils informatiques et des commandes directement depuis un smartphone ou une tablette.",
-                    "Contrairement à une application Android classique qui fonctionne principalement avec des boutons et des menus, Termux permet de communiquer avec le système à l'aide de commandes écrites.",
-                    "Termux ne transforme pas ton téléphone en ordinateur Linux complet. Il fournit plutôt un environnement adapté à Android dans lequel tu peux installer et utiliser de nombreux outils."
+                    "Termux est une application Android qui fournit un environnement de terminal Linux. Elle permet d'exécuter des commandes et d'utiliser de nombreux outils informatiques directement depuis un téléphone.",
+                    "Contrairement à une application Android classique, Termux permet de travailler avec des commandes textuelles pour contrôler différentes opérations."
+                ],
+                bullets: [
+                    "Exécuter des commandes Linux.",
+                    "Installer des outils informatiques.",
+                    "Écrire et exécuter des programmes.",
+                    "Apprendre la programmation.",
+                    "Créer des scripts et des projets."
                 ]
             },
             {
                 heading: "2. Qu'est-ce qu'un terminal ?",
                 paragraphs: [
-                    "Un terminal est une interface qui permet à un utilisateur de communiquer avec un système informatique en saisissant des instructions sous forme de texte.",
-                    "Lorsque tu ouvres Termux, tu arrives dans une fenêtre où tu peux écrire une commande. Le système interprète cette commande et affiche un résultat.",
-                    "Par exemple, tu peux demander au terminal d'afficher les fichiers d'un dossier, de créer un répertoire ou de lancer un programme."
+                    "Un terminal est une interface qui permet de communiquer avec un système informatique en écrivant des commandes.",
+                    "Au lieu de cliquer uniquement sur des boutons, tu écris une instruction. Le système interprète cette instruction et exécute l'action demandée."
                 ],
                 code: {
                     label: "Exemple de commande",
-                    content: "pwd",
-                    explanation: "Cette commande affiche le chemin du répertoire dans lequel tu te trouves actuellement."
+                    content: "echo Bonjour Termux",
+                    explanation:
+                        "Cette commande demande au terminal d'afficher le texte Bonjour Termux."
                 }
             },
             {
                 heading: "3. À quoi sert Termux ?",
                 paragraphs: [
-                    "Termux peut être utilisé dans plusieurs domaines de l'informatique. Il constitue notamment un environnement d'apprentissage pratique pour les personnes qui souhaitent découvrir Linux, la programmation et l'administration système."
+                    "Termux peut être utilisé pour apprendre plusieurs disciplines informatiques. Il constitue un environnement pratique pour expérimenter et développer des compétences."
                 ],
                 bullets: [
-                    "Linux : découvrir les commandes et les principes des systèmes de type Unix.",
-                    "Programmation : écrire et exécuter des programmes en Python, C et dans d'autres langages compatibles.",
-                    "Développement web : travailler avec certains outils de développement et tester des projets.",
-                    "Réseaux : apprendre les bases des réseaux informatiques et utiliser des outils de diagnostic autorisés.",
-                    "Automatisation : créer des scripts pour automatiser certaines tâches.",
-                    "Cybersécurité : apprendre les fondamentaux de la sécurité informatique dans un cadre légal et contrôlé."
+                    "Programmation : Python, Bash et d'autres langages.",
+                    "Administration système : commandes et gestion des fichiers.",
+                    "Développement : création de scripts et de petits projets.",
+                    "Cybersécurité : apprentissage des outils et des concepts dans un cadre légal.",
+                    "Automatisation : exécution de tâches répétitives."
                 ]
             },
             {
-                heading: "4. Comment fonctionne Termux ?",
+                heading: "4. Termux transforme-t-il Android en ordinateur Linux ?",
                 paragraphs: [
-                    "Termux fonctionne comme une application Android. Il utilise les ressources et les autorisations que le système Android lui accorde.",
-                    "Il possède un environnement de fichiers propre et un gestionnaire de paquets qui permet d'installer des logiciels compatibles.",
-                    "Un paquet est un ensemble de fichiers et de programmes installables. Le gestionnaire de paquets s'occupe de récupérer et d'installer ces outils ainsi que leurs dépendances.",
-                    "Tu rencontreras notamment les commandes pkg et apt pour gérer les paquets."
-                ],
-                code: {
-                    label: "Exemple de gestionnaire de paquets",
-                    content: "pkg --help",
-                    explanation: "Cette commande affiche l'aide du gestionnaire de paquets pkg. Elle permet de découvrir les opérations disponibles."
-                }
-            },
-            {
-                heading: "5. Termux nécessite-t-il le root ?",
-                paragraphs: [
-                    "Non. La plupart des utilisations courantes de Termux ne nécessitent pas que ton téléphone soit rooté.",
-                    "Le root donne des privilèges très élevés sur Android. Termux peut déjà réaliser de nombreuses tâches sans ces privilèges.",
-                    "Certaines opérations avancées restent toutefois limitées par les protections d'Android. Il ne faut jamais chercher à contourner ces protections sans comprendre les conséquences."
+                    "Termux fournit un environnement Linux en espace utilisateur. Il ne transforme pas complètement Android en une distribution Linux classique et ne donne pas automatiquement accès à toutes les fonctions du système.",
+                    "Certaines opérations restent limitées par les permissions et les protections d'Android."
                 ]
             },
             {
-                heading: "6. Les notions essentielles à connaître",
+                heading: "5. Les bonnes pratiques",
                 paragraphs: [
-                    "Avant de continuer, retiens ces quelques notions. Elles reviendront régulièrement dans les prochaines leçons."
-                ],
-                bullets: [
-                    "Commande : instruction écrite pour demander une opération au terminal.",
-                    "Terminal : interface permettant de saisir des commandes.",
-                    "Répertoire : autre nom utilisé pour désigner un dossier.",
-                    "Fichier : élément qui contient des données, du texte ou du code.",
-                    "Paquet : ensemble de fichiers installables correspondant à un logiciel ou un outil.",
-                    "Script : fichier contenant des instructions que l'on peut exécuter."
-                ]
-            },
-            {
-                heading: "7. Sécurité et bonnes pratiques",
-                paragraphs: [
-                    "Un terminal est un outil puissant. Une commande mal comprise peut supprimer des fichiers, modifier des paramètres ou installer un logiciel indésirable.",
-                    "Avant d'exécuter une commande trouvée sur Internet, cherche à comprendre ce qu'elle fait.",
-                    "Télécharge Termux uniquement depuis ses sources officielles, notamment le dépôt F-Droid officiel ou les publications du projet Termux sur GitHub. Évite les sites inconnus qui proposent des APK modifiés.",
-                    "N'exécute pas une commande simplement parce qu'une personne te l'a demandé. Vérifie son origine et ses conséquences."
-                ],
-                bullets: [
-                    "Lis les commandes avant de les exécuter.",
-                    "Ne partage jamais tes mots de passe ou clés privées.",
-                    "Évite les scripts provenant de sources inconnues.",
-                    "Fais des sauvegardes de tes fichiers importants.",
-                    "Utilise les outils de cybersécurité uniquement sur des systèmes pour lesquels tu as une autorisation."
+                    "Il faut télécharger Termux depuis une source fiable, comprendre les commandes avant de les exécuter et éviter les scripts inconnus.",
+                    "En cybersécurité, utilise les outils uniquement sur tes propres appareils ou avec une autorisation explicite."
                 ]
             }
         ],
 
         practicalWork: {
-            title: "Première découverte de ton terminal",
+            title: "Mission pratique : découvrir le terminal",
             instructions: [
                 "Ouvre Termux sur ton téléphone Android.",
-                "Observe l'écran qui apparaît.",
-                "Saisis la commande pwd.",
+                "Attends l'apparition de l'invite de commande.",
+                "Saisis la commande : echo Bonjour Termux",
                 "Appuie sur Entrée.",
-                "Observe le chemin affiché par Termux."
+                "Observe le texte affiché.",
+                "Essaie ensuite : pwd",
+                "Observe le résultat de cette deuxième commande."
             ],
             expectedResult:
-                "Termux doit afficher le chemin du répertoire courant. Le résultat exact dépend de ton installation."
+                "Tu dois voir le message Bonjour Termux, puis un chemin de dossier affiché par la commande pwd."
         },
 
         keyPoints: [
-            "Termux est un environnement de terminal pour Android.",
-            "Il permet d'utiliser des commandes et des outils informatiques.",
-            "Il fonctionne sans root pour de nombreuses tâches.",
-            "Les paquets permettent d'installer des logiciels compatibles.",
-            "Il faut toujours comprendre une commande avant de l'exécuter."
+            "Termux est un environnement de terminal Linux pour Android.",
+            "Le terminal permet de communiquer avec le système grâce aux commandes.",
+            "Termux peut servir à programmer et à apprendre Linux.",
+            "Les commandes doivent être utilisées avec prudence.",
+            "Les activités de cybersécurité doivent rester légales et autorisées."
         ],
 
         evaluation: [
             {
                 question: "Qu'est-ce que Termux ?",
                 options: [
-                    "Un jeu Android",
-                    "Un environnement de terminal pour Android",
+                    "Un environnement de terminal Linux pour Android",
                     "Un réseau social",
-                    "Un système de paiement"
+                    "Un jeu vidéo",
+                    "Un navigateur Internet"
                 ],
-                answer: 1,
+                answer: 0,
                 explanation:
-                    "Termux fournit un environnement de terminal et des outils compatibles avec Android."
+                    "Termux fournit un environnement de terminal Linux sur Android."
             },
             {
                 question: "À quoi sert principalement un terminal ?",
                 options: [
                     "À regarder des vidéos",
-                    "À communiquer avec un système à l'aide de commandes",
-                    "À remplacer l'écran du téléphone",
-                    "À augmenter automatiquement la mémoire"
+                    "À exécuter des commandes",
+                    "À prendre des photos",
+                    "À envoyer uniquement des messages"
                 ],
                 answer: 1,
                 explanation:
-                    "Le terminal permet de saisir des instructions textuelles et d'obtenir les résultats du système."
+                    "Le terminal permet d'envoyer des instructions au système."
             },
             {
-                question: "Faut-il obligatoirement rooter Android pour utiliser Termux ?",
+                question: "Quelle commande affiche un texte dans Termux ?",
                 options: [
-                    "Oui, toujours",
-                    "Non, pas pour les usages courants",
-                    "Oui, avant chaque commande",
-                    "Seulement pour ouvrir l'application"
-                ],
-                answer: 1,
-                explanation:
-                    "La majorité des usages courants de Termux fonctionne sans accès root."
-            },
-            {
-                question: "Que désigne un paquet dans Termux ?",
-                options: [
-                    "Un ensemble de fichiers installables",
-                    "Un message téléphonique",
-                    "Une photo",
-                    "Un dossier de musique"
-                ],
-                answer: 0,
-                explanation:
-                    "Un paquet contient les fichiers nécessaires à l'installation d'un logiciel ou d'un outil."
-            },
-            {
-                question: "Quelle commande affiche le répertoire courant ?",
-                options: [
-                    "hello",
-                    "pwd",
                     "photo",
-                    "screen"
+                    "video",
+                    "echo",
+                    "camera"
+                ],
+                answer: 2,
+                explanation:
+                    "La commande echo affiche le texte fourni."
+            },
+            {
+                question: "Termux permet-il d'apprendre Python ?",
+                options: [
+                    "Non, jamais",
+                    "Oui",
+                    "Uniquement sur ordinateur",
+                    "Seulement sans Internet"
                 ],
                 answer: 1,
                 explanation:
-                    "pwd affiche le chemin du répertoire courant."
+                    "Python peut être installé et utilisé dans Termux."
+            },
+            {
+                question: "Quelle est une bonne pratique en cybersécurité ?",
+                options: [
+                    "Tester les appareils des autres sans autorisation",
+                    "Exécuter tous les scripts inconnus",
+                    "Utiliser les outils uniquement dans un cadre autorisé",
+                    "Partager ses mots de passe"
+                ],
+                answer: 2,
+                explanation:
+                    "Les tests doivent être réalisés sur ses propres systèmes ou avec une autorisation."
             }
         ]
     },
 
-    /* =====================================
-       LEÇON 2
-       ===================================== */
-
     {
         id: "termux-001-l02",
         courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer Termux depuis une source officielle",
-        duration: "40 min",
-        type: "pratique",
+        title: "Découvrir le terminal et les commandes",
+        duration: "40 minutes",
 
         introduction:
-            "Dans cette deuxième leçon, tu vas découvrir comment installer Termux de manière sûre sur Android. Tu apprendras à reconnaître les sources officielles, à éviter les applications modifiées et à vérifier que ton installation fonctionne correctement.",
+            "Dans cette leçon, tu vas apprendre à reconnaître les éléments du terminal et à comprendre comment fonctionnent les commandes. Tu vas également découvrir plusieurs commandes simples que tu pourras utiliser quotidiennement dans Termux.",
 
         objectives: [
-            "Identifier les sources officielles de téléchargement de Termux.",
-            "Comprendre pourquoi il faut éviter les APK provenant de sites inconnus.",
-            "Découvrir les étapes générales d'installation depuis F-Droid.",
-            "Comprendre pourquoi il ne faut pas mélanger les sources d'installation.",
-            "Effectuer des tests simples après l'installation."
+            "Reconnaître l'invite de commande.",
+            "Comprendre la structure d'une commande.",
+            "Utiliser les commandes pwd, ls et whoami.",
+            "Afficher un message avec echo.",
+            "Comprendre pourquoi les espaces et les majuscules sont importants."
         ],
 
         sections: [
             {
-                heading: "1. Pourquoi la source de téléchargement est-elle importante ?",
+                heading: "1. Comprendre l'invite de commande",
                 paragraphs: [
-                    "Une application Android peut être distribuée sous la forme d'un fichier APK. Ce fichier contient l'application que le téléphone va installer.",
-                    "Cependant, tous les fichiers APK disponibles sur Internet ne sont pas fiables. Certains peuvent avoir été modifiés, contenir des composants indésirables ou ne pas provenir du véritable projet.",
-                    "Pour Termux, il est donc important de choisir une source reconnue et officielle. Cela permet de réduire les risques liés aux applications modifiées et aux mises à jour provenant de sources douteuses."
+                    "Lorsque tu ouvres Termux, tu arrives sur une interface textuelle. Cette interface attend que tu saisisses une instruction.",
+                    "Le curseur indique généralement l'endroit où tu peux écrire. Une fois ta commande saisie, appuie sur Entrée pour demander son exécution."
                 ]
             },
             {
-                heading: "2. Les sources officielles de Termux",
+                heading: "2. Comprendre une commande",
                 paragraphs: [
-                    "Le projet Termux propose plusieurs moyens officiels de distribution. Parmi eux, on trouve F-Droid et les publications officielles du projet sur GitHub.",
-                    "F-Droid est un catalogue d'applications Android libres. Il permet de rechercher Termux, de consulter sa fiche et de gérer ses mises à jour.",
-                    "GitHub héberge également le code et les publications officielles du projet Termux. Cette source est notamment utile pour consulter les versions publiées par les développeurs.",
-                    "Pour cette formation, nous utiliserons principalement F-Droid comme méthode d'installation."
-                ],
-                bullets: [
-                    "F-Droid officiel : https://f-droid.org/",
-                    "Projet Termux sur GitHub : https://github.com/termux/termux-app",
-                    "Évite les sites de téléchargement APK inconnus.",
-                    "Vérifie toujours le nom de l'application et l'origine de sa publication."
-                ]
-            },
-            {
-                heading: "3. Installer Termux depuis F-Droid",
-                paragraphs: [
-                    "Commence par ouvrir le site officiel de F-Droid dans ton navigateur Android.",
-                    "Télécharge l'application F-Droid depuis ce site si elle n'est pas déjà installée sur ton téléphone.",
-                    "Android peut demander l'autorisation d'installer des applications provenant de cette source. Si nécessaire, autorise temporairement ton navigateur à installer le fichier que tu viens de télécharger. Cette autorisation dépend de la version d'Android.",
-                    "Ouvre ensuite F-Droid et laisse son catalogue se charger. La première actualisation peut prendre un peu de temps selon ta connexion Internet.",
-                    "Utilise la recherche de F-Droid pour trouver Termux. Vérifie que la fiche correspond bien au projet Termux, puis lance l'installation.",
-                    "Lorsque l'installation est terminée, ouvre Termux depuis ton écran d'accueil ou le tiroir des applications."
-                ]
-            },
-            {
-                heading: "4. Une précaution importante : ne mélange pas les sources",
-                paragraphs: [
-                    "Les versions de Termux distribuées par différentes sources peuvent utiliser des signatures de publication différentes.",
-                    "Android vérifie la signature d'une application avant d'autoriser certaines mises à jour. Si tu essaies de remplacer une version installée depuis une source par une version provenant d'une autre source, l'installation peut échouer.",
-                    "Pour éviter les conflits, conserve une seule source de distribution pour Termux et ses extensions. Si tu dois changer de source, renseigne-toi d'abord sur la procédure officielle et sauvegarde tes données importantes.",
-                    "Ne désinstalle pas une installation fonctionnelle simplement pour essayer une autre méthode sans avoir compris les conséquences."
-                ]
-            },
-            {
-                heading: "5. Premier démarrage de Termux",
-                paragraphs: [
-                    "Lors du premier démarrage, Termux peut effectuer une préparation initiale de son environnement. Attends que l'écran du terminal soit prêt.",
-                    "Tu devrais voir une interface sombre avec du texte et un curseur. Cet écran est l'endroit où tu écriras les commandes.",
-                    "Il est normal que l'apparence exacte varie selon la version de Termux et les réglages de ton téléphone.",
-                    "Ne t'inquiète pas si tu ne comprends pas encore toutes les informations affichées. Nous les étudierons progressivement."
-                ]
-            },
-            {
-                heading: "6. Vérifier que Termux fonctionne",
-                paragraphs: [
-                    "Après l'ouverture de Termux, tu peux effectuer quelques tests très simples. Ils permettent de vérifier que le terminal reçoit les commandes et affiche les résultats.",
-                    "Commence par la commande pwd. Elle affiche le répertoire dans lequel tu te trouves.",
-                    "Ensuite, utilise echo pour afficher un message. Cette commande permet de vérifier que le terminal exécute correctement une instruction simple."
+                    "Une commande est une instruction envoyée au système. Elle peut être composée d'un nom, d'options et d'arguments.",
+                    "Le nom indique l'action à exécuter. Les options modifient parfois son comportement et les arguments précisent les éléments sur lesquels elle doit agir."
                 ],
                 code: {
-                    label: "Test numéro 1 : afficher le répertoire courant",
-                    content: "pwd",
-                    explanation: "Le terminal affiche le chemin du répertoire courant."
+                    label: "Exemple",
+                    content: "echo Bonjour",
+                    explanation:
+                        "echo est le nom de la commande et Bonjour est le texte à afficher."
                 }
             },
             {
-                heading: "7. Effectuer un deuxième test",
+                heading: "3. Découvrir quatre commandes essentielles",
                 paragraphs: [
-                    "Saisis maintenant la commande suivante dans Termux. Respecte les espaces et les caractères."
+                    "Voici quatre commandes simples pour commencer à utiliser le terminal."
+                ],
+                bullets: [
+                    "pwd : affiche le chemin du dossier dans lequel tu te trouves.",
+                    "ls : affiche le contenu du dossier actuel.",
+                    "whoami : affiche le nom de l'utilisateur courant.",
+                    "echo : affiche un texte dans le terminal."
                 ],
                 code: {
-                    label: "Test numéro 2 : afficher un message",
-                    content: "echo \"Termux fonctionne correctement\"",
-                    explanation: "Si tout fonctionne, le terminal affiche le message : Termux fonctionne correctement."
+                    label: "À essayer dans Termux",
+                    content: "pwd\nls\nwhoami\necho Je commence à maîtriser Termux",
+                    explanation:
+                        "Saisis chaque commande séparément et appuie sur Entrée après chacune."
                 }
             },
             {
-                heading: "8. Les erreurs à éviter",
+                heading: "4. Les erreurs de saisie",
                 paragraphs: [
-                    "Une installation correcte commence par de bonnes habitudes. Même si Termux est un outil d'apprentissage, il faut le traiter comme un environnement informatique réel.",
-                    "Ne télécharge pas un APK simplement parce qu'un site promet une version plus rapide ou modifiée. Ne désactive pas les protections d'Android sans raison précise.",
-                    "Évite également d'installer plusieurs versions de Termux depuis différentes sources. Cela peut provoquer des conflits de signature et compliquer les mises à jour.",
-                    "Enfin, ne copie jamais une commande inconnue dans ton terminal sans en comprendre le rôle."
+                    "Le terminal exige une écriture précise. Une faute de frappe peut empêcher une commande de fonctionner.",
+                    "Vérifie notamment l'orthographe de la commande, les espaces et les caractères utilisés. Les majuscules et les minuscules peuvent également faire une différence."
                 ],
                 bullets: [
-                    "Utilise les sources officielles.",
-                    "Vérifie l'identité de l'application avant l'installation.",
-                    "Conserve une source cohérente pour les mises à jour.",
-                    "Ne partage pas les données privées de ton téléphone.",
-                    "Prends le temps de lire les messages d'Android."
+                    "Ne supprime pas les espaces nécessaires.",
+                    "Respecte l'orthographe des commandes.",
+                    "Lis les messages d'erreur.",
+                    "Ne copie pas une commande inconnue sans la comprendre."
+                ]
+            },
+            {
+                heading: "5. Pourquoi apprendre les commandes ?",
+                paragraphs: [
+                    "Les commandes constituent une base importante pour travailler avec Linux. Elles te permettront ensuite de gérer les fichiers, installer des logiciels, programmer et organiser tes projets.",
+                    "La maîtrise du terminal vient progressivement avec la pratique."
                 ]
             }
         ],
 
         practicalWork: {
-            title: "Mission pratique : vérifier ton installation Termux",
+            title: "Mission pratique : explorer ton terminal",
             instructions: [
                 "Ouvre Termux sur ton téléphone Android.",
-                "Vérifie que l'application démarre normalement.",
-                "Saisis la commande pwd puis appuie sur Entrée.",
+                "Saisis pwd puis appuie sur Entrée.",
                 "Observe le chemin affiché.",
-                "Saisis ensuite : echo \"Termux fonctionne correctement\"",
-                "Appuie sur Entrée.",
-                "Vérifie que le message s'affiche correctement."
+                "Saisis ls puis appuie sur Entrée.",
+                "Observe les éléments affichés.",
+                "Saisis whoami puis appuie sur Entrée.",
+                "Termine avec echo Je progresse avec Termux."
             ],
-       
+            expectedResult:
+                "Tu dois obtenir un chemin de dossier, éventuellement une liste de fichiers, un nom d'utilisateur et enfin ton message personnalisé."
+        },
+
+        keyPoints: [
+            "Le terminal reçoit et exécute des commandes.",
+            "Entrée permet de lancer la commande saisie.",
+            "pwd affiche le dossier actuel.",
+            "ls affiche le contenu du dossier.",
+            "whoami affiche l'utilisateur courant.",
+            "echo affiche un texte.",
+            "Une commande doit être saisie correctement."
+        ],
+
+        evaluation: [
+            {
+                question: "Quelle commande affiche le dossier actuel ?",
+                options: [
+                    "ls",
+                    "pwd",
+                    "echo",
+                    "whoami"
+                ],
+                answer: 1,
+                explanation:
+                    "pwd affiche le chemin du répertoire courant."
+            },
+            {
+                question: "Quelle commande affiche les fichiers d'un dossier ?",
+                options: [
+                    "ls",
+                    "pwd",
+                    "whoami",
+                    "print"
+                ],
+                answer: 0,
+                explanation:
+                    "ls liste le contenu du dossier actuel."
+            },
+            {
+                question: "À quoi sert whoami ?",
+                options: [
+                    "À supprimer un fichier",
+                    "À afficher l'utilisateur courant",
+                    "À installer Python",
+                    "À changer la couleur du terminal"
+                ],
+                answer: 1,
+                explanation:
+                    "whoami affiche le nom de l'utilisateur courant."
+            },
+            {
+                question: "Quelle commande permet d'afficher un message ?",
+                options: [
+                    "pwd",
+                    "ls",
+                    "echo",
+                    "cd"
+                ],
+                answer: 2,
+                explanation:
+                    "echo affiche le texte qui lui est transmis."
+            },
+            {
+                question: "Que faut-il faire après avoir saisi une commande ?",
+                options: [
+                    "Fermer le téléphone",
+                    "Appuyer sur Entrée",
+                    "Désinstaller Termux",
+                    "Effacer le clavier"
+                ],
+                answer: 1,
+                explanation:
+                    "Entrée permet de transmettre la commande au terminal."
+            }
+        ]
+    }
+];
+
+
+/* =========================================
+   FONCTIONS DE GESTION DES LEÇONS
+========================================= */
+
+function getAllLessons() {
+    return lessons;
+}
+
+function getLessonById(id) {
+    return lessons.find(lesson => lesson.id === id) || null;
+}
+
+function getLessonsByCourse(courseSlug) {
+    return lessons.filter(
+        lesson => lesson.courseSlug === courseSlug
+    );
+}
+
+function getLessonsCount() {
+    return lessons.length;
+}
+
+
+/* =========================================
+   EXPORT POUR LE NAVIGATEUR
+========================================= */
+
+if (typeof window !== "undefined") {
+    window.lessons = lessons;
+    window.getAllLessons = getAllLessons;
+    window.getLessonById = getLessonById;
+    window.getLessonsByCourse = getLessonsByCourse;
+    window.getLessonsCount = getLessonsCount;
+}
+
+
+/* =========================================
+   EXPORT COMPATIBLE NODE.JS
+========================================= */
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        lessons,
+        getAllLessons,
+        getLessonById,
+        getLessonsByCourse,
+        getLessonsCount
+    };
+                    }
+            
