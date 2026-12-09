@@ -143,6 +143,23 @@
             font-size: 12px;
         }
 
+        .lesson-link {
+            color: #91aaff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .lesson-link:hover {
+            color: #75e6ad;
+            text-decoration: underline;
+        }
+
+        .lesson-link:focus-visible {
+            outline: 2px solid #91aaff;
+            outline-offset: 4px;
+        }
+
         .back-button {
             display: inline-block;
             margin-top: 20px;
@@ -259,9 +276,8 @@
                 <h3>État de la formation</h3>
                 <p id="courseStatus"></p>
                 <p style="margin-top:10px;">
-                    Les titres et le programme sont présentés ici.
-                    Les cours détaillés, exercices et évaluations
-                    seront intégrés progressivement.
+                    Les contenus détaillés sont intégrés
+                    progressivement dans chaque leçon.
                 </p>
             </div>
 
@@ -288,6 +304,7 @@
 </footer>
 
 <script src="../data/courses.js"></script>
+<script src="../data/lessons.js"></script>
 <script src="../js/app.js"></script>
 <script src="../js/navigation.js"></script>
 
@@ -345,8 +362,29 @@ function displayModules(modules) {
             lessonItem.className = "lesson";
 
             const title = document.createElement("h4");
-            title.textContent =
-                "Leçon " + (lessonIndex + 1) + " : " + lesson.title;
+
+            const lessonNumber =
+                "Leçon " + (lessonIndex + 1) + " : ";
+
+            if (
+                typeof getLessonById === "function" &&
+                getLessonById(lesson.id)
+            ) {
+                const link = document.createElement("a");
+
+                link.href = "lesson.html?id=" +
+                    encodeURIComponent(lesson.id);
+
+                link.textContent =
+                    lessonNumber + lesson.title;
+
+                link.className = "lesson-link";
+
+                title.appendChild(link);
+            } else {
+                title.textContent =
+                    lessonNumber + lesson.title;
+            }
 
             const duration = document.createElement("p");
             duration.textContent = "Durée : " + lesson.duration;
@@ -420,5 +458,5 @@ if (slug && typeof getCourseBySlug === "function") {
 </script>
 
 </body>
-  </html>
-  
+                    </html>
+    
