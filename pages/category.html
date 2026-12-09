@@ -83,10 +83,24 @@
         }
 
         .course-card {
+            display: block;
             padding: 25px;
             border-radius: 16px;
             background: #111a2d;
             border: 1px solid #293653;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            border-color: #6688ff;
+        }
+
+        .course-card:focus-visible {
+            outline: 2px solid #829bff;
+            outline-offset: 4px;
         }
 
         .course-card h3 {
@@ -240,6 +254,7 @@
 
         <section class="category-content">
             <h2>Formations disponibles</h2>
+
             <p class="section-description">
                 Découvre les parcours pédagogiques de cette catégorie.
                 Les formations sont organisées en modules et en leçons
@@ -341,8 +356,13 @@ function displayCourses(categorySlug) {
             (total, module) => total + module.lessons.length, 0
         );
 
-        const card = document.createElement("article");
+        const card = document.createElement("a");
         card.className = "course-card";
+        card.href = "course.html?slug=" + encodeURIComponent(course.slug);
+        card.setAttribute(
+            "aria-label",
+            "Découvrir la formation " + course.title
+        );
 
         const title = document.createElement("h3");
         title.textContent = course.title;
@@ -353,9 +373,12 @@ function displayCourses(categorySlug) {
         const info = document.createElement("div");
         info.className = "course-info";
 
-        [course.level, course.duration,
-         course.modules.length + " modules",
-         totalLessons + " leçons"].forEach(value => {
+        [
+            course.level,
+            course.duration,
+            course.modules.length + " modules",
+            totalLessons + " leçons"
+        ].forEach(value => {
             const item = document.createElement("span");
             item.textContent = value;
             info.appendChild(item);
@@ -435,4 +458,5 @@ document.getElementById("backToCategories").addEventListener("click", () => {
 </script>
 
 </body>
-</html>
+    </html>
+    
