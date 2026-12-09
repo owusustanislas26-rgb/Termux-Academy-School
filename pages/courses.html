@@ -208,13 +208,9 @@
             aria-label="Filtrer par niveau">
 
             <option value="all">Tous les niveaux</option>
-            <option value="Débutant">Débutant</option>
-            <option value="Débutant à avancé">
-                Débutant à avancé
-            </option>
-            <option value="Intermédiaire à avancé">
-                Intermédiaire à avancé
-            </option>
+            <option value="debutant">Débutant</option>
+            <option value="intermediaire">Intermédiaire</option>
+            <option value="avance">Avancé</option>
 
         </select>
 
@@ -259,23 +255,76 @@ const searchInput = document.getElementById("categorySearch");
 const levelFilter = document.getElementById("levelFilter");
 const catalogueInfo = document.getElementById("catalogueInfo");
 
+
+/* Normalisation des textes */
+
+function normalizeText(text) {
+    return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+
+/* Détermination des niveaux accessibles */
+
+function getCategoryLevels(categoryLevel) {
+
+    const level = normalizeText(categoryLevel);
+
+    if (
+        level.includes("debutant") &&
+        level.includes("avance")
+    ) {
+        return [
+            "debutant",
+            "intermediaire",
+            "avance"
+        ];
+    }
+
+    const levels = [];
+
+    if (level.includes("debutant")) {
+        levels.push("debutant");
+    }
+
+    if (level.includes("intermediaire")) {
+        levels.push("intermediaire");
+    }
+
+    if (level.includes("avance")) {
+        levels.push("avance");
+    }
+
+    return levels;
+}
+
+
+/* Affichage des catégories */
+
 function displayCategories() {
 
-    const search = searchInput.value
-        .trim()
-        .toLowerCase();
+    const search = normalizeText(searchInput.value);
+    const selectedLevel = levelFilter.value;
 
-    const level = levelFilter.value;
+    const allCategories = getAllCategories();
 
-    const categories = getAllCategories().filter(category => {
+    const categories = allCategories.filter(category => {
+
+        const title = normalizeText(category.title);
+        const description = normalizeText(category.description);
 
         const matchesSearch =
-            category.title.toLowerCase().includes(search) ||
-            category.description.toLowerCase().includes(search);
+            title.includes(search) ||
+            description.includes(search);
+
+        const categoryLevels = getCategoryLevels(category.level);
 
         const matchesLevel =
-            level === "all" ||
-            category.level === level;
+            selectedLevel === "all" ||
+            categoryLevels.includes(selectedLevel);
 
         return matchesSearch && matchesLevel;
     });
@@ -369,9 +418,15 @@ function displayCategories() {
 
 }
 
+
+/* Événements des filtres */
+
 searchInput.addEventListener("input", displayCategories);
 
 levelFilter.addEventListener("change", displayCategories);
+
+
+/* Vérification et lancement */
 
 if (typeof getAllCategories === "function") {
 
@@ -394,8 +449,8 @@ if (typeof getAllCategories === "function") {
     grid.appendChild(message);
 
 }
+
 </script>
 
 </body>
-    </html>
-    
+            </html>
