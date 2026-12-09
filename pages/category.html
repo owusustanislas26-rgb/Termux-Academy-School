@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d1b">
-
-    <meta name="description" content="Découvre les formations et les parcours de Termux Academy School.">
-
+    <meta name="description" content="Découvre les formations Termux Academy School.">
     <title>Catégorie | Termux Academy School</title>
 
     <link rel="stylesheet" href="../css/style.css">
@@ -28,25 +25,21 @@
             text-decoration: none;
         }
 
-        .breadcrumb a:hover {
-            text-decoration: underline;
-        }
-
         .category-hero {
-            padding: 75px 20px;
+            padding: 65px 20px;
             text-align: center;
             background: linear-gradient(145deg, #101d38, #080d1b);
         }
 
         .category-icon {
-            font-size: 65px;
-            margin-bottom: 20px;
+            font-size: 60px;
+            margin-bottom: 15px;
         }
 
         .category-hero h1 {
-            color: #fff;
+            color: white;
             font-size: clamp(27px, 5vw, 43px);
-            margin-bottom: 18px;
+            margin-bottom: 15px;
         }
 
         .category-description {
@@ -54,58 +47,105 @@
             margin: auto;
             color: #b3bfd8;
             line-height: 1.8;
-            font-size: 16px;
         }
 
         .category-level {
             display: inline-block;
-            margin-top: 22px;
+            margin-top: 20px;
             padding: 9px 17px;
             border-radius: 30px;
             background: #26365d;
             color: #c4d1ff;
-            font-size: 14px;
         }
 
         .category-content {
             max-width: 1050px;
             margin: auto;
-            padding: 55px 20px 65px;
+            padding: 50px 20px 65px;
         }
 
         .category-content h2 {
-            color: #fff;
+            color: white;
             font-size: 27px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .section-description {
             color: #aab5ce;
             line-height: 1.7;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .course-card {
+            padding: 25px;
+            border-radius: 16px;
+            background: #111a2d;
+            border: 1px solid #293653;
+        }
+
+        .course-card h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: #aab5ce;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .course-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .course-info span {
+            background: #26365d;
+            color: #c4d1ff;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .course-status {
+            display: inline-block;
+            color: #f4d58a;
+            background: #44371d;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 13px;
         }
 
         .empty-courses {
-            padding: 35px 25px;
+            padding: 30px 20px;
             text-align: center;
             background: #111a2d;
             border: 1px solid #293653;
             border-radius: 16px;
         }
 
-        .empty-courses .empty-icon {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
         .empty-courses h3 {
-            color: #fff;
+            color: white;
             margin-bottom: 12px;
         }
 
         .empty-courses p {
             color: #aab5ce;
             line-height: 1.7;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
         }
 
         .back-button {
@@ -122,16 +162,12 @@
             font-size: 15px;
         }
 
-        .back-button:hover {
-            opacity: .9;
-        }
-
         .error-message {
             max-width: 700px;
             margin: 70px auto;
             padding: 30px 20px;
             text-align: center;
-            color: #fff;
+            color: white;
         }
 
         .error-message p {
@@ -150,15 +186,11 @@
 
         @media (max-width: 600px) {
             .category-hero {
-                padding: 55px 20px;
+                padding: 50px 18px;
             }
 
             .category-content {
                 padding: 40px 18px;
-            }
-
-            .category-content h2 {
-                font-size: 23px;
             }
 
             .back-button {
@@ -173,20 +205,14 @@
 
 <header class="header">
     <div class="container">
-
         <a href="../index.html" class="logo">
             <img src="../icons/icon-192.png" alt="Logo TAS">
             Termux Academy School
         </a>
 
-        <button
-            class="menu-toggle"
-            id="menuButton"
-            type="button"
-            aria-label="Ouvrir le menu"
-            aria-expanded="false">
-            ☰
-        </button>
+        <button class="menu-toggle" id="menuButton"
+            type="button" aria-label="Ouvrir le menu"
+            aria-expanded="false">☰</button>
 
         <nav class="navigation" id="navigation">
             <a href="../index.html">Accueil</a>
@@ -194,96 +220,48 @@
             <a href="about.html">À propos</a>
             <a href="contact.html">Contact</a>
         </nav>
-
     </div>
 </header>
 
 <main>
-
     <div class="breadcrumb">
-        <a href="../index.html">Accueil</a>
-        /
-        <a href="courses.html">Formations</a>
-        /
+        <a href="../index.html">Accueil</a> /
+        <a href="courses.html">Formations</a> /
         <span id="breadcrumbTitle">Catégorie</span>
     </div>
 
     <section id="categoryPage" hidden>
-
         <div class="category-hero">
-
-            <div class="category-icon" id="categoryIcon">
-                📚
-            </div>
-
-            <h1 id="categoryTitle">
-                Nom de la catégorie
-            </h1>
-
-            <p
-                class="category-description"
-                id="categoryDescription">
-            </p>
-
-            <span
-                class="category-level"
-                id="categoryLevel">
-            </span>
-
+            <div class="category-icon" id="categoryIcon">📚</div>
+            <h1 id="categoryTitle">Catégorie</h1>
+            <p class="category-description" id="categoryDescription"></p>
+            <span class="category-level" id="categoryLevel"></span>
         </div>
 
         <section class="category-content">
-
             <h2>Formations disponibles</h2>
-
             <p class="section-description">
                 Découvre les parcours pédagogiques de cette catégorie.
-                Chaque formation proposera progressivement des cours,
-                des leçons, des exercices et des projets pratiques.
+                Les formations sont organisées en modules et en leçons
+                pour faciliter ton apprentissage.
             </p>
 
-            <div class="empty-courses">
+            <div id="coursesContainer" class="courses-grid"></div>
 
-                <div class="empty-icon">📚</div>
-
-                <h3>Catalogue pédagogique en préparation</h3>
-
-                <p>
-                    Les formations et les leçons de cette catégorie
-                    seront ajoutées progressivement.
-
-                    Notre objectif est de proposer des contenus
-                    complets, pratiques et organisés par niveau.
-                </p>
-
-            </div>
-
-            <button
-                type="button"
-                class="back-button"
+            <button type="button" class="back-button"
                 id="backToCategories">
                 ← Retour aux catégories
             </button>
-
         </section>
-
     </section>
 
     <section id="categoryError" class="error-message" hidden>
-
         <h1>Catégorie introuvable</h1>
-
         <p>
             La catégorie demandée n'existe pas ou le lien est incorrect.
-            Retourne au catalogue pour choisir une catégorie disponible.
         </p>
-
-        <a href="courses.html">
-            Consulter les catégories
-        </a>
-
+        <a href="courses.html">Consulter les catégories</a>
     </section>
-
 </main>
 
 <footer class="footer">
@@ -294,38 +272,17 @@
 </footer>
 
 <script src="../data/categories.js"></script>
+<script src="../data/courses.js"></script>
 <script src="../js/app.js"></script>
 <script src="../js/navigation.js"></script>
 
 <script>
 "use strict";
 
-// Éléments de la page
-const categoryPage =
-    document.getElementById("categoryPage");
+const categoryPage = document.getElementById("categoryPage");
+const categoryError = document.getElementById("categoryError");
+const coursesContainer = document.getElementById("coursesContainer");
 
-const categoryError =
-    document.getElementById("categoryError");
-
-const categoryTitle =
-    document.getElementById("categoryTitle");
-
-const categoryDescription =
-    document.getElementById("categoryDescription");
-
-const categoryLevel =
-    document.getElementById("categoryLevel");
-
-const categoryIcon =
-    document.getElementById("categoryIcon");
-
-const breadcrumbTitle =
-    document.getElementById("breadcrumbTitle");
-
-const backButton =
-    document.getElementById("backToCategories");
-
-// Icônes des catégories
 const iconMap = {
     terminal: "📱",
     server: "🖥️",
@@ -357,94 +314,125 @@ const iconMap = {
     rocket: "🚀"
 };
 
-// Lire le slug dans l'adresse
-const parameters =
-    new URLSearchParams(window.location.search);
+const parameters = new URLSearchParams(window.location.search);
+const slug = parameters.get("slug");
 
-const slug =
-    parameters.get("slug");
+function displayCourses(categorySlug) {
+    const availableCourses = getCoursesByCategory(categorySlug);
 
-// Afficher la catégorie
+    if (availableCourses.length === 0) {
+        coursesContainer.innerHTML = `
+            <div class="empty-courses">
+                <div class="empty-icon">📚</div>
+                <h3>Formations en préparation</h3>
+                <p>
+                    Les parcours pédagogiques de cette catégorie
+                    seront ajoutés progressivement.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    coursesContainer.innerHTML = "";
+
+    availableCourses.forEach(course => {
+        const totalLessons = course.modules.reduce(
+            (total, module) => total + module.lessons.length, 0
+        );
+
+        const card = document.createElement("article");
+        card.className = "course-card";
+
+        const title = document.createElement("h3");
+        title.textContent = course.title;
+
+        const description = document.createElement("p");
+        description.textContent = course.description;
+
+        const info = document.createElement("div");
+        info.className = "course-info";
+
+        [course.level, course.duration,
+         course.modules.length + " modules",
+         totalLessons + " leçons"].forEach(value => {
+            const item = document.createElement("span");
+            item.textContent = value;
+            info.appendChild(item);
+        });
+
+        const status = document.createElement("span");
+        status.className = "course-status";
+        status.textContent = course.status === "publiee"
+            ? "Formation publiée"
+            : "Programme en préparation";
+
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(info);
+        card.appendChild(status);
+
+        coursesContainer.appendChild(card);
+    });
+}
+
 if (
     slug &&
-    typeof getCategoryBySlug === "function"
+    typeof getCategoryBySlug === "function" &&
+    typeof getCoursesByCategory === "function"
 ) {
-
     const category = getCategoryBySlug(slug);
 
     if (category) {
-
-        categoryTitle.textContent =
+        document.getElementById("categoryTitle").textContent =
             category.title;
 
-        categoryDescription.textContent =
+        document.getElementById("categoryDescription").textContent =
             category.description;
 
-        categoryLevel.textContent =
+        document.getElementById("categoryLevel").textContent =
             "Niveau : " + category.level;
 
-        categoryIcon.textContent =
+        document.getElementById("categoryIcon").textContent =
             iconMap[category.icon] || "📚";
 
-        breadcrumbTitle.textContent =
+        document.getElementById("breadcrumbTitle").textContent =
             category.title;
 
         document.title =
             category.title + " | Termux Academy School";
 
+        displayCourses(slug);
         categoryPage.hidden = false;
-
     } else {
-
         categoryError.hidden = false;
-
     }
-
 } else {
-
     categoryError.hidden = false;
-
 }
 
-// Retour intelligent au catalogue
-backButton.addEventListener("click", () => {
-
+document.getElementById("backToCategories").addEventListener("click", () => {
     const previousPage = document.referrer;
-
-    let canGoBackToCatalogue = false;
+    let canGoBack = false;
 
     if (previousPage) {
-
         try {
-
-            const previousUrl =
-                new URL(previousPage);
-
-            canGoBackToCatalogue =
+            const previousUrl = new URL(previousPage);
+            canGoBack =
                 previousUrl.origin === window.location.origin &&
                 previousUrl.pathname.endsWith("/pages/courses.html");
-
         } catch (error) {
-
-            canGoBackToCatalogue = false;
-
+            canGoBack = false;
         }
-
     }
 
-    if (canGoBackToCatalogue && window.history.length > 1) {
-
+    if (canGoBack && window.history.length > 1) {
         window.history.back();
-
     } else {
-
         window.location.href = "courses.html";
-
     }
-
 });
 </script>
 
 </body>
-    </html>
-                
+</html>
