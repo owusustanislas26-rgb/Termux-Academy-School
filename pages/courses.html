@@ -75,6 +75,7 @@
         }
 
         .category-card {
+            display: block;
             padding: 25px;
             border: 1px solid #263450;
             border-radius: 16px;
@@ -83,6 +84,7 @@
                 #121d34,
                 #0c1426
             );
+            text-decoration: none;
             transition: transform .3s ease,
                         border-color .3s ease;
         }
@@ -90,6 +92,11 @@
         .category-card:hover {
             transform: translateY(-7px);
             border-color: #6685ff;
+        }
+
+        .category-card:focus-visible {
+            outline: 2px solid #91aaff;
+            outline-offset: 4px;
         }
 
         .category-icon {
@@ -156,7 +163,7 @@
         </a>
 
         <button
-            class="menu-button"
+            class="menu-toggle"
             id="menuButton"
             aria-label="Ouvrir le menu"
             aria-expanded="false">
@@ -165,9 +172,7 @@
 
         <nav class="navigation" id="navigation">
             <a href="../index.html">Accueil</a>
-            <a href="courses.html" class="active-link">
-                Formations
-            </a>
+            <a href="courses.html" class="active-link">Formations</a>
             <a href="about.html">À propos</a>
             <a href="contact.html">Contact</a>
         </nav>
@@ -178,7 +183,6 @@
 <main>
 
     <section class="courses-hero">
-
         <h1>Explore nos formations</h1>
 
         <p>
@@ -187,7 +191,6 @@
             en informatique, programmation, cybersécurité
             et intelligence artificielle.
         </p>
-
     </section>
 
     <section
@@ -221,9 +224,7 @@
         class="catalogue-info"
         id="catalogueInfo"
         aria-live="polite">
-
         Chargement des catégories...
-
     </p>
 
     <section
@@ -299,12 +300,50 @@ function displayCategories() {
 
     categories.forEach(category => {
 
-        const card = document.createElement("article");
+        const card = document.createElement("a");
+
         card.className = "category-card";
 
+        card.href =
+            "category.html?slug=" +
+            encodeURIComponent(category.slug);
+
         const icon = document.createElement("div");
+
         icon.className = "category-icon";
-        icon.textContent = "⌘";
+
+        const icons = {
+            terminal: "⌘",
+            server: "▣",
+            code: "</>",
+            network: "⌘",
+            monitor: "▣",
+            braces: "{ }",
+            palette: "◈",
+            layout: "▤",
+            database: "▦",
+            plug: "↔",
+            "git-branch": "⑂",
+            brain: "◉",
+            laptop: "▣",
+            shield: "◆",
+            lock: "▣",
+            bug: "⚙",
+            "shield-check": "✓",
+            key: "⚿",
+            "brain-circuit": "◉",
+            sparkles: "✧",
+            cloud: "☁",
+            bot: "◈",
+            smartphone: "▯",
+            figma: "◈",
+            megaphone: "◉",
+            "file-text": "▤",
+            rocket: "➤",
+            "chart-no-axes-combined": "▥"
+        };
+
+        icon.textContent = icons[category.icon] || "⌘";
         icon.setAttribute("aria-hidden", "true");
 
         const title = document.createElement("h2");
