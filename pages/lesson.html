@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1c">
+    <meta name="description" content="Leçon interactive de Termux Academy School.">
+    <title>Leçon | Termux Academy School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        .lesson-hero {
+            padding: 45px 20px;
+            text-align: center;
+            background: linear-gradient(145deg, #101d38, #080d1b);
+        }
+
+        .lesson-hero h1 {
+            font-size: clamp(26px, 5vw, 40px);
+            margin: 12px 0;
+        }
+
+        .lesson-hero p {
+            color: #b3bfd8;
+        }
+
+        .lesson-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 35px 20px 70px;
+        }
+
+        .lesson-panel {
+            background: #111a2d;
+            border: 1px solid #293653;
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .lesson-panel h2 {
+            color: #91aaff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .lesson-panel h3 {
+            color: white;
+            margin: 20px 0 10px;
+        }
+
+        .lesson-panel p {
+            color: #b3bfd8;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .lesson-panel ul,
+        .lesson-panel ol {
+            padding-left: 23px;
+            color: #b3bfd8;
+            line-height: 2;
+        }
+
+        .lesson-code {
+            background: #080d1c;
+            border: 1px solid #35466a;
+            border-radius: 10px;
+            padding: 17px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .lesson-code strong {
+            display: block;
+            color: #91aaff;
+            margin-bottom: 10px;
+        }
+
+        .lesson-code code {
+            display: block;
+            color: #75e6ad;
+            font-size: 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson-code p {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .quiz-question {
+            border-top: 1px solid #293653;
+            padding: 18px 0;
+        }
+
+        .quiz-question h3 {
+            margin: 0 0 12px;
+            font-size: 16px;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 10px;
+            margin: 7px 0;
+            background: #17243d;
+            border-radius: 8px;
+            color: #d4def4;
+            cursor: pointer;
+        }
+
+        .quiz-option input {
+            margin-right: 9px;
+            accent-color: #3985ff;
+        }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .correct {
+            color: #75e6ad !important;
+        }
+
+        .incorrect {
+            color: #ff9292 !important;
+        }
+
+        .action-button {
+            display: inline-block;
+            border: 0;
+            padding: 13px 20px;
+            margin-top: 12px;
+            border-radius: 9px;
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(100deg, #397df5, #7654e8);
+        }
+
+        .result-panel {
+            display: none;
+            padding: 18px;
+            margin-top: 18px;
+            background: #17243d;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 5px 0 25px;
+            color: #91aaff;
+        }
+
+        .error-message {
+            max-width: 700px;
+            margin: 70px auto;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .error-message p {
+            color: #b3bfd8;
+            margin: 15px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 600px) {
+            .lesson-container {
+                padding: 25px 15px 50px;
+            }
+
+            .lesson-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="../index.html" class="logo">
+            <img src="../icons/icon-192.png" alt="Logo TAS">
+            Termux Academy School
+        </a>
+
+        <button class="menu-toggle" id="menuButton"
+            type="button" aria-label="Ouvrir le menu"
+            aria-expanded="false">☰</button>
+
+        <nav class="navigation" id="navigation">
+            <a href="../index.html">Accueil</a>
+            <a href="courses.html">Formations</a>
+            <a href="about.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="lessonPage" hidden>
+        <div class="lesson-hero">
+            <div>📘</div>
+            <h1 id="lessonTitle"></h1>
+            <p id="lessonDuration"></p>
+        </div>
+
+        <div class="lesson-container">
+
+            <a id="backToCourse" class="back-link" href="courses.html">
+                ← Retour à la formation
+            </a>
+
+            <section class="lesson-panel">
+                <h2>Introduction</h2>
+                <p id="lessonIntroduction"></p>
+            </section>
+
+            <section class="lesson-panel">
+                <h2>Objectifs pédagogiques</h2>
+                <ul id="lessonObjectives"></ul>
+            </section>
+
+            <section class="lesson-panel">
+                <h2>Contenu de la leçon</h2>
+                <div id="lessonSections"></div>
+            </section>
+
+            <section class="lesson-panel">
+                <h2>Travail pratique</h2>
+                <h3 id="practicalTitle"></h3>
+                <ol id="practicalInstructions"></ol>
+                <p id="practicalResult"></p>
+            </section>
+
+            <section class="lesson-panel">
+                <h2>Les points essentiels à retenir</h2>
+                <ul id="lessonKeyPoints"></ul>
+            </section>
+
+            <section class="lesson-panel">
+                <h2>Évaluation de la leçon</h2>
+                <p>Réponds aux questions puis valide tes réponses pour obtenir ton score.</p>
+
+                <form id="quizForm">
+                    <div id="quizQuestions"></div>
+                    <button class="action-button" type="submit">
+                        Corriger mes réponses
+                    </button>
+                </form>
+
+                <div id="quizResult" class="result-panel"
+                    aria-live="polite"></div>
+            </section>
+
+        </div>
+    </section>
+
+    <section id="lessonError" class="error-message" hidden>
+        <h1>Leçon introuvable</h1>
+        <p>Cette leçon n'existe pas ou son identifiant est incorrect.</p>
+        <a href="courses.html">Retourner aux formations</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>
+        © <span data-year>2026</span>
+        Termux Academy School. Tous droits réservés.
+    </p>
+</footer>
+
+<script src="../data/lessons.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script>
+"use strict";
+
+const lessonPage = document.getElementById("lessonPage");
+const lessonError = document.getElementById("lessonError");
+
+const parameters = new URLSearchParams(window.location.search);
+const lessonId = parameters.get("id");
+
+function addItems(containerId, items) {
+    const container = document.getElementById(containerId);
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        container.appendChild(li);
+    });
+}
+
+function displaySections(sections) {
+    const container = document.getElementById("lessonSections");
+
+    sections.forEach(section => {
+        const article = document.createElement("article");
+
+        const heading = document.createElement("h3");
+        heading.textContent = section.heading;
+        article.appendChild(heading);
+
+        (section.paragraphs || []).forEach(paragraph => {
+            const p = document.createElement("p");
+            p.textContent = paragraph;
+            article.appendChild(p);
+        });
+
+        if (section.bullets) {
+            const ul = document.createElement("ul");
+
+            section.bullets.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+
+            article.appendChild(ul);
+        }
+
+        if (section.code) {
+            const codeBox = document.createElement("div");
+            codeBox.className = "lesson-code";
+
+            const label = document.createElement("strong");
+            label.textContent = section.code.label;
+
+            const code = document.createElement("code");
+            code.textContent = section.code.content;
+
+            const explanation = document.createElement("p");
+            explanation.textContent = section.code.explanation;
+
+            codeBox.appendChild(label);
+            codeBox.appendChild(code);
+            codeBox.appendChild(explanation);
+
+            article.appendChild(codeBox);
+        }
+
+        container.appendChild(article);
+    });
+}
+
+function displayQuiz(questions) {
+    const container = document.getElementById("quizQuestions");
+
+    questions.forEach((question, index) => {
+        const block = document.createElement("div");
+        block.className = "quiz-question";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+            (index + 1) + ". " + question.question;
+
+        block.appendChild(heading);
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "quiz-option";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "question-" + index;
+            input.value = optionIndex;
+            input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(
+                document.createTextNode(option)
+            );
+
+            block.appendChild(label);
+        });
+
+        const feedback = document.createElement("p");
+        feedback.className = "quiz-feedback";
+        feedback.id = "feedback-" + index;
+
+        block.appendChild(feedback);
+        container.appendChild(block);
+    });
+}
+
+function correctQuiz(event) {
+    event.preventDefault();
+
+    const form = document.getElementById("quizForm");
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    let score = 0;
+
+    const questions = currentLesson.evaluation;
+
+    questions.forEach((question, index) => {
+        const selected = form.querySelector(
+            'input[name="question-' + index + '"]:checked'
+        );
+
+        const answer = Number(selected.value);
+        const feedback = document.getElementById(
+            "feedback-" + index
+        );
+
+        if (answer === question.answer) {
+            score++;
+            feedback.className = "quiz-feedback correct";
+            feedback.textContent =
+                "Bonne réponse ! " + question.explanation;
+        } else {
+            feedback.className = "quiz-feedback incorrect";
+            feedback.textContent =
+                "Réponse incorrecte. Bonne réponse : " +
+                question.options[question.answer] +
+                ". " + question.explanation;
+        }
+    });
+
+    const percentage = Math.round(
+        (score / questions.length) * 100
+    );
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    result.textContent =
+        "Ton résultat : " + score + " / " +
+        questions.length + " (" + percentage + "%). " +
+        (percentage >= 80
+            ? "Excellent travail !"
+            : percentage >= 50
+                ? "Bon effort. Relis les explications pour progresser."
+                : "Continue tes efforts et reprends la leçon.");
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+let currentLesson = null;
+
+if (lessonId && typeof getLessonById === "function") {
+    currentLesson = getLessonById(lessonId);
+}
+
+if (currentLesson) {
+    document.title =
+        currentLesson.title + " | Termux Academy School";
+
+    document.getElementById("lessonTitle").textContent =
+        currentLesson.title;
+
+    document.getElementById("lessonDuration").textContent =
+        "Durée : " + currentLesson.duration;
+
+    document.getElementById("lessonIntroduction").textContent =
+        currentLesson.introduction;
+
+    addItems("lessonObjectives", currentLesson.objectives);
+    displaySections(currentLesson.sections);
+
+    document.getElementById("practicalTitle").textContent =
+        currentLesson.practicalWork.title;
+
+    addItems(
+        "practicalInstructions",
+        currentLesson.practicalWork.instructions
+    );
+
+    document.getElementById("practicalResult").textContent =
+        "Résultat attendu : " +
+        currentLesson.practicalWork.expectedResult;
+
+    addItems("lessonKeyPoints", currentLesson.keyPoints);
+
+    displayQuiz(currentLesson.evaluation);
+
+    document.getElementById("quizForm").addEventListener(
+        "submit",
+        correctQuiz
+    );
+
+    document.getElementById("backToCourse").href =
+        "course.html?slug=" +
+        encodeURIComponent(currentLesson.courseSlug);
+
+    lessonPage.hidden = false;
+} else {
+    lessonError.hidden = false;
+}
+</script>
+
+</body>
+  </html>
+  
