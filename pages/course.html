@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <meta name="description" content="Programme détaillé des formations Termux Academy School.">
+    <title>Formation | Termux Academy School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        .course-hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(145deg, #101d38, #080d1b);
+        }
+
+        .course-hero h1 {
+            color: white;
+            font-size: clamp(27px, 5vw, 42px);
+            margin: 15px 0;
+        }
+
+        .course-hero p {
+            max-width: 750px;
+            margin: auto;
+            color: #b3bfd8;
+            line-height: 1.8;
+        }
+
+        .course-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .course-badges span {
+            padding: 8px 14px;
+            border-radius: 25px;
+            background: #26365d;
+            color: #c4d1ff;
+            font-size: 14px;
+        }
+
+        .course-container {
+            max-width: 950px;
+            margin: auto;
+            padding: 45px 20px 70px;
+        }
+
+        .course-section {
+            margin-bottom: 38px;
+        }
+
+        .course-section h2 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .course-section p {
+            color: #b3bfd8;
+            line-height: 1.8;
+        }
+
+        .info-panel {
+            padding: 22px;
+            border-radius: 14px;
+            background: #111a2d;
+            border: 1px solid #293653;
+            margin-bottom: 15px;
+        }
+
+        .info-panel h3 {
+            color: #91aaff;
+            margin-bottom: 12px;
+        }
+
+        .info-panel ul {
+            padding-left: 22px;
+            color: #b3bfd8;
+            line-height: 2;
+        }
+
+        .module {
+            margin-bottom: 17px;
+            border: 1px solid #293653;
+            border-radius: 13px;
+            overflow: hidden;
+            background: #111a2d;
+        }
+
+        .module summary {
+            padding: 19px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .module summary::marker {
+            color: #829bff;
+        }
+
+        .module-description {
+            padding: 0 19px 15px;
+            color: #aab5ce;
+            line-height: 1.7;
+        }
+
+        .lesson-list {
+            padding: 0 19px 18px;
+        }
+
+        .lesson {
+            padding: 14px 0;
+            border-top: 1px solid #293653;
+        }
+
+        .lesson h4 {
+            color: white;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .lesson p {
+            color: #aab5ce;
+            font-size: 13px;
+        }
+
+        .lesson-type {
+            display: inline-block;
+            margin-top: 7px;
+            color: #c4d1ff;
+            background: #26365d;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 22px;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #397df5, #7654e8);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .error-message {
+            max-width: 700px;
+            margin: 70px auto;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .error-message p {
+            color: #aab5ce;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .error-message a {
+            color: #829bff;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .course-hero {
+                padding: 45px 18px;
+            }
+
+            .course-container {
+                padding: 35px 17px 55px;
+            }
+
+            .course-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="../index.html" class="logo">
+            <img src="../icons/icon-192.png" alt="Logo TAS">
+            Termux Academy School
+        </a>
+
+        <button class="menu-toggle" id="menuButton"
+            type="button" aria-label="Ouvrir le menu"
+            aria-expanded="false">☰</button>
+
+        <nav class="navigation" id="navigation">
+            <a href="../index.html">Accueil</a>
+            <a href="courses.html">Formations</a>
+            <a href="about.html">À propos</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="coursePage" hidden>
+        <div class="course-hero">
+            <div style="font-size:48px;">🎓</div>
+            <h1 id="courseTitle"></h1>
+            <p id="courseDescription"></p>
+            <div class="course-badges" id="courseBadges"></div>
+        </div>
+
+        <div class="course-container">
+
+            <section class="course-section">
+                <h2>Présentation de la formation</h2>
+                <p>
+                    Ce parcours est organisé progressivement pour
+                    permettre à chaque apprenant de développer ses
+                    compétences théoriques et pratiques.
+                </p>
+            </section>
+
+            <section class="course-section">
+                <div class="info-panel">
+                    <h3>Prérequis</h3>
+                    <ul id="prerequisitesList"></ul>
+                </div>
+
+                <div class="info-panel">
+                    <h3>Objectifs pédagogiques</h3>
+                    <ul id="objectivesList"></ul>
+                </div>
+            </section>
+
+            <section class="course-section">
+                <h2>Programme de la formation</h2>
+                <p style="margin-bottom:20px;">
+                    Ouvre chaque module pour découvrir les leçons
+                    qui composent le parcours.
+                </p>
+                <div id="modulesContainer"></div>
+            </section>
+
+            <div class="info-panel">
+                <h3>État de la formation</h3>
+                <p id="courseStatus"></p>
+                <p style="margin-top:10px;">
+                    Les titres et le programme sont présentés ici.
+                    Les cours détaillés, exercices et évaluations
+                    seront intégrés progressivement.
+                </p>
+            </div>
+
+            <a href="courses.html" class="back-button">
+                ← Retour aux formations
+            </a>
+        </div>
+    </section>
+
+    <section id="courseError" class="error-message" hidden>
+        <h1>Formation introuvable</h1>
+        <p>
+            Cette formation n'existe pas ou le lien est incorrect.
+        </p>
+        <a href="courses.html">Consulter les formations</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>
+        © <span data-year>2026</span>
+        Termux Academy School. Tous droits réservés.
+    </p>
+</footer>
+
+<script src="../data/courses.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script>
+"use strict";
+
+const coursePage = document.getElementById("coursePage");
+const courseError = document.getElementById("courseError");
+
+const parameters = new URLSearchParams(window.location.search);
+const slug = parameters.get("slug");
+
+function addListItems(containerId, items) {
+    const container = document.getElementById(containerId);
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        container.appendChild(li);
+    });
+}
+
+function getLessonType(type) {
+    const types = {
+        theorie: "Théorie",
+        pratique: "Pratique",
+        theorie_pratique: "Théorie et pratique",
+        projet: "Projet",
+        evaluation: "Évaluation"
+    };
+
+    return types[type] || "Leçon";
+}
+
+function displayModules(modules) {
+    const container = document.getElementById("modulesContainer");
+
+    modules.forEach((module, index) => {
+        const details = document.createElement("details");
+        details.className = "module";
+
+        const summary = document.createElement("summary");
+        summary.textContent =
+            "Module " + (index + 1) + " : " + module.title;
+
+        const description = document.createElement("p");
+        description.className = "module-description";
+        description.textContent = module.description;
+
+        const lessonList = document.createElement("div");
+        lessonList.className = "lesson-list";
+
+        module.lessons.forEach((lesson, lessonIndex) => {
+            const lessonItem = document.createElement("article");
+            lessonItem.className = "lesson";
+
+            const title = document.createElement("h4");
+            title.textContent =
+                "Leçon " + (lessonIndex + 1) + " : " + lesson.title;
+
+            const duration = document.createElement("p");
+            duration.textContent = "Durée : " + lesson.duration;
+
+            const type = document.createElement("span");
+            type.className = "lesson-type";
+            type.textContent = getLessonType(lesson.type);
+
+            lessonItem.appendChild(title);
+            lessonItem.appendChild(duration);
+            lessonItem.appendChild(type);
+
+            lessonList.appendChild(lessonItem);
+        });
+
+        details.appendChild(summary);
+        details.appendChild(description);
+        details.appendChild(lessonList);
+
+        container.appendChild(details);
+    });
+}
+
+if (slug && typeof getCourseBySlug === "function") {
+    const course = getCourseBySlug(slug);
+
+    if (course) {
+        document.title =
+            course.title + " | Termux Academy School";
+
+        document.getElementById("courseTitle").textContent =
+            course.title;
+
+        document.getElementById("courseDescription").textContent =
+            course.description;
+
+        const totalLessons = course.modules.reduce(
+            (total, module) => total + module.lessons.length, 0
+        );
+
+        const badges = document.getElementById("courseBadges");
+
+        [
+            course.level,
+            course.duration,
+            course.modules.length + " modules",
+            totalLessons + " leçons"
+        ].forEach(value => {
+            const badge = document.createElement("span");
+            badge.textContent = value;
+            badges.appendChild(badge);
+        });
+
+        addListItems("prerequisitesList", course.prerequisites);
+        addListItems("objectivesList", course.objectives);
+
+        displayModules(course.modules);
+
+        document.getElementById("courseStatus").textContent =
+            course.status === "publiee"
+                ? "Formation publiée."
+                : "Programme en préparation.";
+
+        coursePage.hidden = false;
+    } else {
+        courseError.hidden = false;
+    }
+} else {
+    courseError.hidden = false;
+}
+</script>
+
+</body>
+  </html>
+  
