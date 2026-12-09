@@ -201,51 +201,135 @@ const lessons = [
                     "pwd affiche le chemin du répertoire courant."
             }
         ]
-    }
-];
+    },
 
+    /* =====================================
+       LEÇON 2
+       ===================================== */
 
-/* Récupérer toutes les leçons */
+    {
+        id: "termux-001-l02",
+        courseSlug: "maitriser-termux-debutant",
+        moduleId: "termux-001-m01",
+        title: "Installer Termux depuis une source officielle",
+        duration: "40 min",
+        type: "pratique",
 
-function getAllLessons() {
-    return lessons;
-}
+        introduction:
+            "Dans cette deuxième leçon, tu vas découvrir comment installer Termux de manière sûre sur Android. Tu apprendras à reconnaître les sources officielles, à éviter les applications modifiées et à vérifier que ton installation fonctionne correctement.",
 
+        objectives: [
+            "Identifier les sources officielles de téléchargement de Termux.",
+            "Comprendre pourquoi il faut éviter les APK provenant de sites inconnus.",
+            "Découvrir les étapes générales d'installation depuis F-Droid.",
+            "Comprendre pourquoi il ne faut pas mélanger les sources d'installation.",
+            "Effectuer des tests simples après l'installation."
+        ],
 
-/* Rechercher une leçon par identifiant */
+        sections: [
+            {
+                heading: "1. Pourquoi la source de téléchargement est-elle importante ?",
+                paragraphs: [
+                    "Une application Android peut être distribuée sous la forme d'un fichier APK. Ce fichier contient l'application que le téléphone va installer.",
+                    "Cependant, tous les fichiers APK disponibles sur Internet ne sont pas fiables. Certains peuvent avoir été modifiés, contenir des composants indésirables ou ne pas provenir du véritable projet.",
+                    "Pour Termux, il est donc important de choisir une source reconnue et officielle. Cela permet de réduire les risques liés aux applications modifiées et aux mises à jour provenant de sources douteuses."
+                ]
+            },
+            {
+                heading: "2. Les sources officielles de Termux",
+                paragraphs: [
+                    "Le projet Termux propose plusieurs moyens officiels de distribution. Parmi eux, on trouve F-Droid et les publications officielles du projet sur GitHub.",
+                    "F-Droid est un catalogue d'applications Android libres. Il permet de rechercher Termux, de consulter sa fiche et de gérer ses mises à jour.",
+                    "GitHub héberge également le code et les publications officielles du projet Termux. Cette source est notamment utile pour consulter les versions publiées par les développeurs.",
+                    "Pour cette formation, nous utiliserons principalement F-Droid comme méthode d'installation."
+                ],
+                bullets: [
+                    "F-Droid officiel : https://f-droid.org/",
+                    "Projet Termux sur GitHub : https://github.com/termux/termux-app",
+                    "Évite les sites de téléchargement APK inconnus.",
+                    "Vérifie toujours le nom de l'application et l'origine de sa publication."
+                ]
+            },
+            {
+                heading: "3. Installer Termux depuis F-Droid",
+                paragraphs: [
+                    "Commence par ouvrir le site officiel de F-Droid dans ton navigateur Android.",
+                    "Télécharge l'application F-Droid depuis ce site si elle n'est pas déjà installée sur ton téléphone.",
+                    "Android peut demander l'autorisation d'installer des applications provenant de cette source. Si nécessaire, autorise temporairement ton navigateur à installer le fichier que tu viens de télécharger. Cette autorisation dépend de la version d'Android.",
+                    "Ouvre ensuite F-Droid et laisse son catalogue se charger. La première actualisation peut prendre un peu de temps selon ta connexion Internet.",
+                    "Utilise la recherche de F-Droid pour trouver Termux. Vérifie que la fiche correspond bien au projet Termux, puis lance l'installation.",
+                    "Lorsque l'installation est terminée, ouvre Termux depuis ton écran d'accueil ou le tiroir des applications."
+                ]
+            },
+            {
+                heading: "4. Une précaution importante : ne mélange pas les sources",
+                paragraphs: [
+                    "Les versions de Termux distribuées par différentes sources peuvent utiliser des signatures de publication différentes.",
+                    "Android vérifie la signature d'une application avant d'autoriser certaines mises à jour. Si tu essaies de remplacer une version installée depuis une source par une version provenant d'une autre source, l'installation peut échouer.",
+                    "Pour éviter les conflits, conserve une seule source de distribution pour Termux et ses extensions. Si tu dois changer de source, renseigne-toi d'abord sur la procédure officielle et sauvegarde tes données importantes.",
+                    "Ne désinstalle pas une installation fonctionnelle simplement pour essayer une autre méthode sans avoir compris les conséquences."
+                ]
+            },
+            {
+                heading: "5. Premier démarrage de Termux",
+                paragraphs: [
+                    "Lors du premier démarrage, Termux peut effectuer une préparation initiale de son environnement. Attends que l'écran du terminal soit prêt.",
+                    "Tu devrais voir une interface sombre avec du texte et un curseur. Cet écran est l'endroit où tu écriras les commandes.",
+                    "Il est normal que l'apparence exacte varie selon la version de Termux et les réglages de ton téléphone.",
+                    "Ne t'inquiète pas si tu ne comprends pas encore toutes les informations affichées. Nous les étudierons progressivement."
+                ]
+            },
+            {
+                heading: "6. Vérifier que Termux fonctionne",
+                paragraphs: [
+                    "Après l'ouverture de Termux, tu peux effectuer quelques tests très simples. Ils permettent de vérifier que le terminal reçoit les commandes et affiche les résultats.",
+                    "Commence par la commande pwd. Elle affiche le répertoire dans lequel tu te trouves.",
+                    "Ensuite, utilise echo pour afficher un message. Cette commande permet de vérifier que le terminal exécute correctement une instruction simple."
+                ],
+                code: {
+                    label: "Test numéro 1 : afficher le répertoire courant",
+                    content: "pwd",
+                    explanation: "Le terminal affiche le chemin du répertoire courant."
+                }
+            },
+            {
+                heading: "7. Effectuer un deuxième test",
+                paragraphs: [
+                    "Saisis maintenant la commande suivante dans Termux. Respecte les espaces et les caractères."
+                ],
+                code: {
+                    label: "Test numéro 2 : afficher un message",
+                    content: "echo \"Termux fonctionne correctement\"",
+                    explanation: "Si tout fonctionne, le terminal affiche le message : Termux fonctionne correctement."
+                }
+            },
+            {
+                heading: "8. Les erreurs à éviter",
+                paragraphs: [
+                    "Une installation correcte commence par de bonnes habitudes. Même si Termux est un outil d'apprentissage, il faut le traiter comme un environnement informatique réel.",
+                    "Ne télécharge pas un APK simplement parce qu'un site promet une version plus rapide ou modifiée. Ne désactive pas les protections d'Android sans raison précise.",
+                    "Évite également d'installer plusieurs versions de Termux depuis différentes sources. Cela peut provoquer des conflits de signature et compliquer les mises à jour.",
+                    "Enfin, ne copie jamais une commande inconnue dans ton terminal sans en comprendre le rôle."
+                ],
+                bullets: [
+                    "Utilise les sources officielles.",
+                    "Vérifie l'identité de l'application avant l'installation.",
+                    "Conserve une source cohérente pour les mises à jour.",
+                    "Ne partage pas les données privées de ton téléphone.",
+                    "Prends le temps de lire les messages d'Android."
+                ]
+            }
+        ],
 
-function getLessonById(id) {
-    return lessons.find(lesson => lesson.id === id) || null;
-}
-
-
-/* Récupérer les leçons d'une formation */
-
-function getLessonsByCourse(courseSlug) {
-    return lessons.filter(
-        lesson => lesson.courseSlug === courseSlug
-    );
-}
-
-
-/* Export pour le navigateur */
-
-if (typeof window !== "undefined") {
-    window.lessons = lessons;
-    window.getAllLessons = getAllLessons;
-    window.getLessonById = getLessonById;
-    window.getLessonsByCourse = getLessonsByCourse;
-}
-
-
-/* Export compatible Node.js */
-
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = {
-        lessons,
-        getAllLessons,
-        getLessonById,
-        getLessonsByCourse
-    };
-          }
-              
+        practicalWork: {
+            title: "Mission pratique : vérifier ton installation Termux",
+            instructions: [
+                "Ouvre Termux sur ton téléphone Android.",
+                "Vérifie que l'application démarre normalement.",
+                "Saisis la commande pwd puis appuie sur Entrée.",
+                "Observe le chemin affiché.",
+                "Saisis ensuite : echo \"Termux fonctionne correctement\"",
+                "Appuie sur Entrée.",
+                "Vérifie que le message s'affiche correctement."
+            ],
+       
