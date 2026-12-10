@@ -2,7 +2,8 @@
 
 /* ==================================================
    TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
+   LEÇON 3 : TÉLÉCHARGER TERMUX DEPUIS LES
+   SOURCES APPROPRIÉES ET COMPRENDRE POURQUOI
 ================================================== */
 
 (function () {
@@ -10,1674 +11,388 @@
         id: "termux-001-l03",
         courseSlug: "maitriser-termux-debutant",
         moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
+        title: "Télécharger Termux depuis les sources appropriées et comprendre pourquoi",
         duration: "3 heures",
-        type: "pratique",
+        type: "theorie_pratique",
 
         introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
+            "Bienvenue dans cette troisième leçon de Termux Academy School. Avant d'utiliser sérieusement un outil informatique, il faut apprendre à l'obtenir depuis une source fiable. Télécharger une application depuis un site inconnu peut exposer ton téléphone à des applications modifiées, à des logiciels malveillants ou à des versions qui ne fonctionnent pas correctement. Termux est particulièrement important dans cette formation : il constituera notre environnement de travail pour apprendre Linux, programmer en Python, développer des projets et découvrir certains principes de cybersécurité. Nous allons donc étudier les sources officielles, comprendre la différence entre F-Droid et GitHub, apprendre à vérifier une installation, comprendre les signatures numériques et découvrir les erreurs à éviter. Cette leçon est conçue pour t'apprendre à prendre de bonnes décisions, et pas seulement à appuyer sur un bouton de téléchargement.",
 
         objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
+            "Comprendre pourquoi la provenance d'une application est importante.",
+            "Définir une source officielle et une source non vérifiée.",
+            "Identifier les sources officielles de Termux.",
+            "Comprendre le fonctionnement de F-Droid.",
+            "Découvrir le dépôt officiel GitHub de Termux.",
+            "Comprendre les fichiers APK.",
+            "Comprendre le rôle des signatures numériques.",
+            "Éviter de mélanger des versions provenant de sources différentes.",
+            "Vérifier que Termux fonctionne correctement après installation.",
+            "Adopter une méthode de téléchargement sécurisée."
         ],
 
         sections: [
             {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
+                heading: "1. Pourquoi faut-il choisir soigneusement ses sources de téléchargement ?",
                 paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
+                    "Lorsque tu télécharges une application, tu récupères un programme qui sera exécuté sur ton téléphone. Ce programme peut accéder à certaines ressources selon les permissions accordées par Android. Il est donc important de savoir qui a développé l'application, qui l'a distribuée et si le fichier reçu correspond réellement à la version attendue.",
+                    "Internet contient de nombreuses plateformes de téléchargement. Certaines distribuent les applications directement depuis leurs développeurs. D'autres proposent des copies, des versions modifiées ou des fichiers dont l'origine n'est pas clairement établie.",
+                    "Une application modifiée peut contenir des publicités intrusives, des composants indésirables ou du code malveillant. Elle peut également être ancienne, incompatible avec ton appareil ou privée de mises à jour importantes.",
+                    "Dans le domaine informatique, la provenance d'un logiciel est une information de sécurité. Les professionnels cherchent à obtenir leurs outils depuis des dépôts reconnus, des sites officiels ou des canaux de distribution vérifiables.",
+                    "Pour notre formation, nous allons appliquer cette règle à Termux. Nous privilégierons les sources reconnues par le projet lui-même."
                 ],
                 bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
+                    "Une source fiable permet de mieux contrôler la provenance du logiciel.",
+                    "Une copie modifiée peut présenter des risques de sécurité.",
+                    "Une version ancienne peut contenir des problèmes déjà corrigés.",
+                    "Une bonne installation commence par le choix d'une bonne source."
                 ]
             },
-
             {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
+                heading: "2. Qu'est-ce qu'une source officielle ?",
                 paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
+                    "Une source officielle est un canal de distribution reconnu et documenté par le développeur ou le projet qui maintient le logiciel.",
+                    "Elle permet de retrouver les versions publiées ou distribuées selon les règles du projet. Elle fournit généralement des informations sur les versions, les changements et les conditions d'installation.",
+                    "Une source officielle ne signifie pas qu'un logiciel est absolument exempt de défauts. Cela signifie que tu disposes d'un canal de provenance identifiable et que tu peux consulter les informations publiées par les responsables du projet.",
+                    "Il faut distinguer le site du développeur, le dépôt du code source, la plateforme de distribution et les sites tiers qui recopient les fichiers. Ces éléments peuvent être liés, mais ils ne jouent pas exactement le même rôle."
                 ]
             },
-
             {
-                heading: "3. Comprendre le gestionnaire de paquets",
+                heading: "3. Première source : F-Droid",
                 paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
+                    "F-Droid est une plateforme de distribution d'applications Android libres et open source. Elle propose un catalogue dans lequel tu peux rechercher des applications et consulter leurs informations.",
+                    "Termux est disponible dans le dépôt officiel F-Droid. Tu peux consulter sa fiche directement à l'adresse https://f-droid.org/packages/com.termux/.",
+                    "Si F-Droid est déjà installé sur ton téléphone, tu peux ouvrir l'application, rechercher Termux et consulter sa fiche. Vérifie le nom de l'application et son identité avant de lancer une installation.",
+                    "Il faut savoir que les mises à jour publiées sur F-Droid peuvent arriver après celles de GitHub. La publication et la compilation des versions F-Droid suivent le processus propre à cette plateforme.",
+                    "F-Droid constitue donc une source reconnue pour obtenir Termux. Pour un débutant, elle présente l'avantage de proposer une interface de recherche et de gestion des applications."
+                ],
+                code: {
+                    label: "Adresse officielle de Termux sur F-Droid",
+                    content: "https://f-droid.org/packages/com.termux/",
+                    explanation: "Ouvre cette adresse dans ton navigateur pour consulter la fiche officielle de Termux distribuée par F-Droid."
+                }
+            },
+            {
+                heading: "4. Deuxième source : le dépôt officiel GitHub",
+                paragraphs: [
+                    "GitHub est une plateforme utilisée par les développeurs pour héberger du code source, gérer les versions et collaborer sur des projets informatiques.",
+                    "Le projet Termux possède un dépôt officiel appelé termux-app. Tu peux le consulter à l'adresse https://github.com/termux/termux-app.",
+                    "La section Releases permet de consulter les versions publiées et les fichiers associés. Les fichiers APK destinés à Android sont généralement proposés dans les ressources d'une publication.",
+                    "Télécharger depuis le dépôt officiel permet de consulter les informations publiées par les responsables du projet. Il faut néanmoins choisir le bon fichier correspondant à la version d'Android et suivre les instructions officielles.",
+                    "GitHub est également utile pour étudier les changements, lire les problèmes signalés et comprendre l'évolution du logiciel."
+                ],
+                code: {
+                    label: "Dépôt officiel de Termux",
+                    content: "https://github.com/termux/termux-app",
+                    explanation: "Cette adresse mène au dépôt officiel de l'application Termux. Ne confonds pas ce dépôt avec les nombreuses copies ou forks qui peuvent exister sur GitHub."
+                }
+            },
+            {
+                heading: "5. Comprendre ce qu'est un fichier APK",
+                paragraphs: [
+                    "APK signifie Android Package Kit. Il s'agit du format de paquet utilisé pour distribuer et installer des applications Android.",
+                    "Lorsqu'une application est installée depuis une boutique, Android récupère généralement un ou plusieurs éléments d'installation adaptés à l'application et à l'appareil. Lorsqu'un fichier APK est téléchargé directement, Android peut demander l'autorisation d'installer des applications provenant de cette source.",
+                    "Le fichier APK contient notamment des éléments nécessaires à l'installation de l'application : code, ressources, informations de configuration et métadonnées.",
+                    "Un fichier APK n'est pas automatiquement fiable simplement parce qu'il porte le nom Termux. Il faut vérifier sa provenance et éviter les fichiers récupérés depuis des sites inconnus.",
+                    "Ne télécharge pas un APK parce qu'un nom de fichier semble correct. Le nom peut être modifié facilement. La provenance du fichier et sa signature sont des éléments beaucoup plus importants."
                 ],
                 bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
+                    "APK est le format de paquet d'installation Android.",
+                    "Un APK peut être téléchargé directement depuis une source reconnue.",
+                    "Le nom du fichier ne suffit pas à prouver son authenticité.",
+                    "La provenance et la signature doivent être prises en considération."
                 ]
             },
-
             {
-                heading: "4. Comprendre les dépôts logiciels",
+                heading: "6. Comprendre les signatures numériques",
                 paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
+                    "Une signature numérique permet de vérifier qu'un paquet Android est signé avec une clé associée à son éditeur ou à son canal de distribution.",
+                    "Android utilise les signatures pour vérifier la continuité et la compatibilité des installations. Lorsqu'une application est déjà installée, une mise à jour doit respecter les règles de signature attendues.",
+                    "Le projet Termux précise que les APK distribués par F-Droid et ceux distribués par GitHub utilisent des clés de signature différentes. C'est une information essentielle pour éviter les erreurs d'installation.",
+                    "Cela signifie qu'une installation provenant de F-Droid ne peut généralement pas être remplacée directement par une version provenant de GitHub comme s'il s'agissait de la même famille de signature.",
+                    "Si tu souhaites changer de source, les instructions officielles demandent de désinstaller au préalable les applications Termux et leurs extensions concernées. Cette opération peut entraîner la perte de données si elles ne sont pas sauvegardées.",
+                    "Pour cette raison, nous allons conserver une seule source pour notre environnement de formation. Puisque tu utilises déjà Termux installé depuis F-Droid, nous n'avons aucune raison de changer de canal."
                 ],
                 bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
+                    "Une signature numérique aide Android à identifier l'origine d'un paquet.",
+                    "Les signatures permettent de contrôler la compatibilité des mises à jour.",
+                    "Les APK F-Droid et GitHub ne doivent pas être mélangés.",
+                    "Un changement de source doit être préparé et effectué avec précaution."
                 ]
             },
-
             {
-                heading: "5. Actualiser la liste des paquets",
+                heading: "7. Pourquoi éviter les sites de téléchargement inconnus ?",
                 paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
+                    "Certains sites proposent des fichiers APK en dehors des canaux reconnus. Ils peuvent présenter des versions anciennes, des fichiers modifiés ou des copies dont la provenance est difficile à vérifier.",
+                    "Un site peut utiliser le logo de Termux sans être lié au projet. Un nom ressemblant à celui du développeur ne constitue pas une preuve d'authenticité.",
+                    "Les fichiers modifiés peuvent demander des permissions inattendues, afficher des publicités ou intégrer des composants qui ne font pas partie du logiciel original.",
+                    "Il faut également se méfier des liens envoyés dans des groupes de discussion, des commentaires ou des vidéos sans référence vers la documentation officielle.",
+                    "La bonne méthode consiste à partir du site du projet ou de la fiche officielle de distribution, puis à suivre les liens publiés par ces sources."
                 ],
                 bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
+                    "Évite les APK provenant de sites inconnus.",
+                    "Ne fais pas confiance uniquement au logo ou au nom d'une application.",
+                    "Méfie-toi des versions dites premium ou modifiées sans justification officielle.",
+                    "Ne désactive pas les protections Android pour installer un fichier douteux."
                 ]
             },
-
             {
-                heading: "6. Mettre à jour les paquets installés",
+                heading: "8. Installer Termux depuis F-Droid : méthode guidée",
                 paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
+                    "Cette partie présente une méthode générale pour une installation depuis F-Droid. Les intitulés exacts des boutons peuvent varier selon la version de l'application.",
+                    "Commence par ouvrir F-Droid. Vérifie que l'application fonctionne et que son catalogue peut être actualisé.",
+                    "Utilise la recherche et saisis Termux. Ouvre la fiche correspondant à l'application officielle. Vérifie le nom du paquet com.termux.",
+                    "Consulte les informations disponibles, puis utilise le bouton d'installation si Termux n'est pas encore présent sur ton téléphone.",
+                    "Android peut afficher une demande de confirmation. Vérifie que l'installation provient bien de la source que tu as choisie avant de l'autoriser.",
+                    "Une fois l'installation terminée, ouvre Termux. L'application peut avoir besoin d'un premier démarrage pour préparer son environnement.",
+                    "Ne supprime pas tes données et ne désinstalle pas une installation fonctionnelle simplement pour recommencer l'exercice."
                 ],
                 bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
+                    "Ouvrir F-Droid.",
+                    "Rechercher Termux.",
+                    "Vérifier la fiche de l'application.",
+                    "Contrôler le nom du paquet.",
+                    "Lancer l'installation si nécessaire.",
+                    "Ouvrir Termux après l'installation."
                 ]
             },
-
             {
-                heading: "7. La différence entre update et upgrade",
+                heading: "9. Comment vérifier que Termux fonctionne correctement ?",
                 paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
+                    "Après l'installation, ouvre Termux et attends que l'écran du terminal apparaisse.",
+                    "Un environnement fonctionnel doit te permettre de saisir des commandes et d'obtenir des résultats. Pour ce premier contrôle, nous allons utiliser des commandes simples déjà étudiées dans les leçons précédentes.",
+                    "La commande pwd affiche ton répertoire actuel. La commande whoami affiche l'identité de l'utilisateur courant. La commande echo permet d'afficher un message.",
+                    "Si ces commandes fonctionnent, cela confirme que le terminal répond correctement à ces opérations de base. Cela ne constitue pas un audit complet de l'installation, mais c'est un premier test utile.",
+                    "Ne t'inquiète pas si le résultat de pwd est différent de celui d'un autre téléphone. Le chemin dépend de l'environnement de chaque installation."
                 ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
+                code: {
+                    label: "Test de fonctionnement",
+                    content: "pwd\nwhoami\necho \"Mon installation de Termux fonctionne\"",
+                    explanation: "Exécute les trois commandes séparément. Observe les résultats. Le dernier message doit apparaître dans le terminal."
+                }
+            },
+            {
+                heading: "10. Vérifier les informations de l'application",
+                paragraphs: [
+                    "Android permet de consulter les informations d'une application depuis ses paramètres. Tu peux ouvrir les paramètres du téléphone, accéder à la liste des applications, sélectionner Termux et consulter les informations disponibles.",
+                    "Tu peux notamment vérifier le nom de l'application, sa version lorsqu'elle est affichée et les permissions qui lui sont accordées.",
+                    "Il faut comprendre que les informations affichées par Android ne prouvent pas à elles seules la provenance initiale de l'APK. Pour connaître le canal utilisé, il est préférable de conserver l'information sur la source depuis laquelle tu as installé l'application.",
+                    "Dans un environnement de travail sérieux, note la source d'installation et évite de changer de canal sans raison."
                 ]
             },
-
             {
-                heading: "8. Installer un programme",
+                heading: "11. Les erreurs fréquentes et leurs solutions",
                 paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
+                    "Une erreur d'installation peut avoir plusieurs causes. Il faut lire le message affiché avant de chercher une solution.",
+                    "Le message Application non installée peut notamment apparaître lorsqu'un paquet est incompatible avec une installation existante ou lorsque les signatures ne correspondent pas.",
+                    "Un téléchargement interrompu peut produire un fichier incomplet. Dans ce cas, il faut revenir à la source officielle et vérifier le téléchargement au lieu de chercher un APK sur un autre site.",
+                    "Si F-Droid ne montre pas immédiatement une nouvelle version, cela ne signifie pas nécessairement que l'application est abandonnée. La publication peut prendre du temps après une sortie sur GitHub.",
+                    "Si Termux s'ouvre mais que certaines commandes ne fonctionnent pas, le problème peut concerner l'environnement ou les paquets installés plutôt que l'APK lui-même.",
+                    "Évite de désinstaller Termux sans réfléchir. La désinstallation peut supprimer les fichiers et les projets conservés dans l'environnement de l'application."
                 ],
                 bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
+                    "Application non installée : vérifier la compatibilité et la signature.",
+                    "Fichier impossible à ouvrir : vérifier que le téléchargement est complet.",
+                    "Version ancienne : consulter les mises à jour de la source utilisée.",
+                    "Commandes inconnues : vérifier l'environnement et les outils disponibles.",
+                    "Données importantes : effectuer une sauvegarde avant toute désinstallation."
                 ]
             },
-
             {
-                heading: "9. Installer Python et Git",
+                heading: "12. Pourquoi conserver une seule source d'installation ?",
                 paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
+                    "Pour notre formation, nous voulons disposer d'un environnement stable et facile à entretenir. Il est donc préférable de choisir un canal de distribution et de le conserver.",
+                    "Puisque ton installation actuelle provient de F-Droid, nous allons continuer avec cette version. Tu pourras suivre les leçons sans devoir changer de source.",
+                    "Cette décision évite les conflits de signature et limite les risques de perdre tes données pendant une réinstallation.",
+                    "Dans un contexte professionnel, la cohérence des environnements facilite aussi le dépannage. Lorsque plusieurs personnes utilisent des installations différentes, les comportements et les erreurs peuvent varier.",
+                    "La stabilité est plus importante que le fait de posséder systématiquement la toute dernière version publiée."
                 ]
             },
-
             {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
+                heading: "13. Mise en situation : tu dois aider un ami à installer Termux",
                 paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
+                    "Imagine qu'un ami souhaite apprendre Python sur Android. Il te demande de lui envoyer un fichier APK trouvé sur un site de téléchargement.",
+                    "Au lieu de lui envoyer directement ce fichier, tu lui expliques qu'il doit utiliser une source reconnue. Tu lui présentes la fiche officielle F-Droid et le dépôt officiel GitHub.",
+                    "Tu lui expliques également qu'il ne doit pas mélanger les versions provenant de canaux différents et qu'il doit conserver ses fichiers importants avant toute désinstallation.",
+                    "Cette situation montre qu'un bon utilisateur informatique ne se contente pas de télécharger un logiciel. Il sait également expliquer comment vérifier sa provenance et limiter les risques."
                 ]
             },
-
             {
-                heading: "11. Supprimer un paquet",
+                heading: "14. Conclusion et préparation à la prochaine leçon",
                 paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
+                    "Tu sais maintenant pourquoi il est important de choisir une source fiable avant de télécharger une application. Tu as découvert F-Droid, le dépôt officiel GitHub, les fichiers APK et le rôle des signatures numériques.",
+                    "Tu as également compris pourquoi il ne faut pas mélanger les versions de Termux provenant de sources différentes. Cette règle est particulièrement importante lorsque tu souhaites conserver tes fichiers et tes projets.",
+                    "Dans la prochaine étape de notre formation, nous allons poursuivre la préparation de l'environnement Termux et apprendre à mieux organiser notre espace de travail.",
+                    "Prends le temps de relire les notions essentielles et de réaliser le travail pratique avant de continuer."
                 ]
             }
         ],
 
         practicalWork: {
-            title: "Atelier pratire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
+            title: "Atelier pratique : identifier et vérifier la source de Termux",
+            instructions: [
+                "Ouvre F-Droid sur ton téléphone.",
+                "Recherche Termux dans le catalogue.",
+                "Ouvre sa fiche et vérifie le nom du paquet com.termux.",
+                "Repère l'adresse officielle de la fiche F-Droid.",
+                "Ouvre dans ton navigateur le dépôt officiel https://github.com/termux/termux-app.",
+                "Repère la section Releases du dépôt officiel.",
+                "Compare les deux canaux de distribution sans télécharger une deuxième version.",
+                "Ne désinstalle pas ton installation actuelle.",
+                "Ouvre Termux et exécute pwd.",
+                "Exécute whoami.",
+                "Exécute echo \"Termux fonctionne correctement\".",
+                "Note dans ton carnet que ton installation actuelle provient de F-Droid."
+            ],
+            expectedResult:
+                "Tu dois être capable de citer les deux sources reconnues, d'expliquer la différence entre F-Droid et GitHub, de comprendre le rôle d'un APK et d'une signature numérique, et de vérifier que ton installation actuelle fonctionne. Tu ne dois pas installer une deuxième version pour réaliser cet exercice."
+        },
 
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
+        keyPoints: [
+            "La provenance d'une application est un élément important de sa sécurité.",
+            "Une source officielle est un canal reconnu par le projet.",
+            "Termux est disponible sur F-Droid.",
+            "Le dépôt officiel de l'application est termux/termux-app sur GitHub.",
+            "APK est le format de paquet d'installation Android.",
+            "Les signatures numériques permettent de contrôler la compatibilité des installations.",
+            "Les versions F-Droid et GitHub utilisent des signatures différentes.",
+            "Il ne faut pas mélanger les installations provenant de sources différentes.",
+            "Une désinstallation peut entraîner la perte des fichiers de Termux.",
+            "Il faut vérifier le fonctionnement de l'application après installation.",
+            "Il est préférable de conserver un canal de distribution stable."
+        ],
 
+        evaluation: [
             {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
+                question: "Pourquoi faut-il télécharger Termux depuis une source reconnue ?",
+                options: [
+                    "Pour rendre le téléphone plus rapide automatiquement",
+                    "Pour mieux contrôler la provenance du logiciel",
+                    "Pour obtenir gratuitement plus de mémoire",
+                    "Pour supprimer Android"
                 ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
+                answer: 1,
+                explanation: "Une source reconnue permet de mieux contrôler la provenance et la distribution du logiciel."
             },
-
             {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
+                question: "Quelle plateforme distribue officiellement Termux ?",
+                options: [
+                    "F-Droid",
+                    "Un site APK inconnu",
+                    "Un groupe de discussion",
+                    "Un lien anonyme"
                 ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
+                answer: 0,
+                explanation: "Termux est disponible dans le catalogue officiel de F-Droid."
             },
-
             {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
+                question: "Quel est le nom du dépôt GitHub officiel de l'application Termux ?",
+                options: [
+                    "termux/unknown-app",
+                    "termux/termux-app",
+                    "android/free-terminal-copy",
+                    "linux/mobile-download"
                 ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
+                answer: 1,
+                explanation: "Le dépôt officiel de l'application est termux/termux-app."
             },
-
             {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
+                question: "Que signifie APK ?",
+                options: [
+                    "Android Package Kit",
+                    "Application Python Kernel",
+                    "Android Personal Key",
+                    "Automatic Package Knowledge"
                 ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
+                answer: 0,
+                explanation: "APK signifie Android Package Kit et désigne un format de paquet d'installation Android."
             },
-
             {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
+                question: "Pourquoi ne faut-il pas mélanger les versions F-Droid et GitHub ?",
+                options: [
+                    "Parce qu'elles utilisent toujours le même numéro de version",
+                    "Parce que leurs signatures peuvent être différentes",
+                    "Parce que GitHub ne fonctionne pas sur Android",
+                    "Parce que F-Droid supprime automatiquement les fichiers"
                 ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
+                answer: 1,
+                explanation: "Les canaux F-Droid et GitHub utilisent des clés de signature différentes."
             },
-
             {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
+                question: "Que peut provoquer une désinstallation de Termux ?",
+                options: [
+                    "La suppression des données conservées dans l'application",
+                    "La mise à jour automatique d'Android",
+                    "L'augmentation de la mémoire vive",
+                    "La création automatique d'un compte GitHub"
                 ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
+                answer: 0,
+                explanation: "La désinstallation peut supprimer les données et les projets stockés dans l'environnement Termux."
+            },
+            {
+                question: "Le nom d'un fichier APK suffit-il à prouver son authenticité ?",
+                options: [
+                    "Oui, toujours",
+                    "Non, il faut également vérifier sa provenance",
+                    "Oui, si le nom contient Termux",
+                    "Non, aucun APK ne peut être fiable"
+                ],
+                answer: 1,
+                explanation: "Un nom de fichier peut être modifié. La provenance et la signature sont des éléments essentiels."
+            },
+            {
+                question: "Que faut-il faire si Termux fonctionne déjà depuis F-Droid ?",
+                options: [
+                    "Installer immédiatement une autre version",
+                    "Désinstaller l'application chaque semaine",
+                    "Conserver cette source et éviter de mélanger les signatures",
+                    "Télécharger une copie depuis un site inconnu"
+                ],
+                answer: 2,
+                explanation: "Il est préférable de conserver un canal cohérent lorsque l'installation fonctionne correctement."
+            },
+            {
+                question: "Quelle commande permet de vérifier le répertoire actuel dans Termux ?",
+                options: [
+                    "pwd",
+                    "clear",
+                    "echo",
+                    "whoami"
+                ],
+                answer: 0,
+                explanation: "pwd affiche le chemin du répertoire de travail actuel."
+            },
+            {
+                question: "Que faut-il faire avant une désinstallation importante de Termux ?",
+                options: [
+                    "Supprimer tous ses projets",
+                    "Sauvegarder les données importantes",
+                    "Désactiver toutes les protections Android",
+                    "Installer une version inconnue"
+                ],
+                answer: 1,
+                explanation: "Une sauvegarde permet de protéger les fichiers et les projets avant une désinstallation."
             }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
-"use strict";
-
-/* ==================================================
-   TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
-================================================== */
-
-(function () {
-    const lesson = {
-        id: "termux-001-l03",
-        courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
-        duration: "3 heures",
-        type: "pratique",
-
-        introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
-
-        objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
-        ],
-
-        sections: [
-            {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
-                paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
-                ],
-                bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
-                ]
-            },
-
-            {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
-                paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
-                ]
-            },
-
-            {
-                heading: "3. Comprendre le gestionnaire de paquets",
-                paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
-                ],
-                bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
-                ]
-            },
-
-            {
-                heading: "4. Comprendre les dépôts logiciels",
-                paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
-                ],
-                bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
-                ]
-            },
-
-            {
-                heading: "5. Actualiser la liste des paquets",
-                paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
-                ],
-                bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
-                ]
-            },
-
-            {
-                heading: "6. Mettre à jour les paquets installés",
-                paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
-
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
-
-            {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
-                ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
-            },
-
-            {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
-            },
-
-            {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
-            },
-
-            {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
-            }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
-"use strict";
-
-/* ==================================================
-   TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
-================================================== */
-
-(function () {
-    const lesson = {
-        id: "termux-001-l03",
-        courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
-        duration: "3 heures",
-        type: "pratique",
-
-        introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
-
-        objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
-        ],
-
-        sections: [
-            {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
-                paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
-                ],
-                bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
-                ]
-            },
-
-            {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
-                paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
-                ]
-            },
-
-            {
-                heading: "3. Comprendre le gestionnaire de paquets",
-                paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
-                ],
-                bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
-                ]
-            },
-
-            {
-                heading: "4. Comprendre les dépôts logiciels",
-                paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
-                ],
-                bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
-                ]
-            },
-
-            {
-                heading: "5. Actualiser la liste des paquets",
-                paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
-                ],
-                bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
-                ]
-            },
-
-            {
-                heading: "6. Mettre à jour les paquets installés",
-                paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
-
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
-
-            {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
-                ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
-            },
-
-            {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
-            },
-
-            {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
-            },
-
-            {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
-            }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
-"use strict";
-
-/* ==================================================
-   TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
-================================================== */
-
-(function () {
-    const lesson = {
-        id: "termux-001-l03",
-        courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
-        duration: "3 heures",
-        type: "pratique",
-
-        introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
-
-        objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
-        ],
-
-        sections: [
-            {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
-                paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
-                ],
-                bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
-                ]
-            },
-
-            {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
-                paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
-                ]
-            },
-
-            {
-                heading: "3. Comprendre le gestionnaire de paquets",
-                paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
-                ],
-                bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
-                ]
-            },
-
-            {
-                heading: "4. Comprendre les dépôts logiciels",
-                paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
-                ],
-                bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
-                ]
-            },
-
-            {
-                heading: "5. Actualiser la liste des paquets",
-                paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
-                ],
-                bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
-                ]
-            },
-
-            {
-                heading: "6. Mettre à jour les paquets installés",
-                paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
-
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
-
-            {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
-                ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
-            },
-
-            {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
-            },
-
-            {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
-            },
-
-            {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
-            }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
-"use strict";
-
-/* ==================================================
-   TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
-================================================== */
-
-(function () {
-    const lesson = {
-        id: "termux-001-l03",
-        courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
-        duration: "3 heures",
-        type: "pratique",
-
-        introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
-
-        objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
-        ],
-
-        sections: [
-            {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
-                paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
-                ],
-                bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
-                ]
-            },
-
-            {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
-                paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
-                ]
-            },
-
-            {
-                heading: "3. Comprendre le gestionnaire de paquets",
-                paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
-                ],
-                bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
-                ]
-            },
-
-            {
-                heading: "4. Comprendre les dépôts logiciels",
-                paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
-                ],
-                bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
-                ]
-            },
-
-            {
-                heading: "5. Actualiser la liste des paquets",
-                paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
-                ],
-                bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
-                ]
-            },
-
-            {
-                heading: "6. Mettre à jour les paquets installés",
-                paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
-
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
-
-            {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
-                ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
-            },
-
-            {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
-            },
-
-            {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
-            },
-
-            {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
-            }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
-"use strict";
-
-/* ==================================================
-   TERMUX ACADEMY SCHOOL
-   LEÇON 3 : INSTALLER ET GÉRER LES PAQUETS
-================================================== */
-
-(function () {
-    const lesson = {
-        id: "termux-001-l03",
-        courseSlug: "maitriser-termux-debutant",
-        moduleId: "termux-001-m01",
-        title: "Installer et mettre à jour les paquets dans Termux",
-        duration: "3 heures",
-        type: "pratique",
-
-        introduction:
-            "Bienvenue dans cette troisième leçon de Termux Academy School. Tu as découvert Termux, compris le rôle du terminal et appris à utiliser tes premières commandes. Nous allons maintenant apprendre à gérer les paquets. Un paquet est un ensemble de fichiers permettant d'installer un programme ou un outil informatique. Cette compétence est fondamentale sous Linux. Elle te permettra d'installer Python pour programmer, Git pour gérer tes projets, Nano pour modifier des fichiers et de nombreux autres outils. Nous allons étudier la théorie, comprendre le fonctionnement des dépôts, apprendre à actualiser la liste des paquets, installer et supprimer des programmes, puis réaliser un atelier pratique complet.",
-
-        objectives: [
-            "Comprendre ce qu'est un paquet informatique.",
-            "Comprendre le rôle d'un gestionnaire de paquets.",
-            "Découvrir les dépôts logiciels de Termux.",
-            "Faire la différence entre pkg et apt.",
-            "Actualiser la liste des paquets disponibles.",
-            "Mettre à jour les programmes installés.",
-            "Installer un paquet en toute sécurité.",
-            "Rechercher et consulter les informations d'un paquet.",
-            "Supprimer proprement un programme.",
-            "Diagnostiquer les erreurs courantes d'installation."
-        ],
-
-        sections: [
-            {
-                heading: "1. Pourquoi installer des paquets dans Termux ?",
-                paragraphs: [
-                    "À son premier démarrage, Termux fournit un environnement de base. Cet environnement contient les éléments nécessaires pour commencer à travailler, mais il ne comprend pas automatiquement tous les logiciels dont tu pourrais avoir besoin.",
-                    "Imagine que tu souhaites apprendre Python. Pour écrire et exécuter certains programmes directement dans Termux, tu dois disposer de l'interpréteur Python. De la même manière, si tu veux télécharger des projets depuis GitHub, l'outil Git peut être nécessaire.",
-                    "Ces outils sont distribués sous forme de paquets. Au lieu de rechercher manuellement chaque fichier sur Internet, tu peux demander à Termux de télécharger et d'installer un paquet depuis ses dépôts logiciels.",
-                    "La gestion des paquets permet donc d'ajouter des fonctionnalités à ton environnement de travail. C'est une compétence que tu retrouveras dans l'administration système, le développement logiciel et de nombreux environnements professionnels."
-                ],
-                bullets: [
-                    "Termux ne contient pas nécessairement tous les outils dès son installation.",
-                    "Un paquet permet d'installer un logiciel ou un ensemble de composants.",
-                    "Le gestionnaire de paquets automatise le téléchargement et l'installation.",
-                    "Les paquets permettent de faire évoluer progressivement ton environnement."
-                ]
-            },
-
-            {
-                heading: "2. Comprendre ce qu'est un paquet informatique",
-                paragraphs: [
-                    "Un paquet informatique est une unité de distribution d'un logiciel. Il peut contenir un programme, des bibliothèques, des fichiers de configuration, des informations de version et des instructions nécessaires à son installation.",
-                    "Prenons l'exemple de Python. Installer Python ne consiste pas simplement à placer un fichier dans un dossier. Le système doit également installer les composants nécessaires, enregistrer les fichiers au bon endroit et rendre certaines commandes accessibles depuis le terminal.",
-                    "Le paquet fournit au gestionnaire les informations nécessaires pour réaliser ce travail. Il permet également de connaître la version du logiciel et les dépendances dont celui-ci a besoin.",
-                    "Une dépendance est un autre paquet ou composant dont un programme a besoin pour fonctionner. Si un logiciel dépend d'une bibliothèque, le gestionnaire doit tenir compte de cette relation pendant l'installation."
-                ],
-                bullets: [
-                    "Paquet : unité de distribution d'un logiciel.",
-                    "Version : numéro permettant d'identifier une édition du logiciel.",
-                    "Dépendance : composant nécessaire au fonctionnement d'un programme.",
-                    "Installation : opération qui ajoute un paquet à l'environnement.",
-                    "Mise à jour : opération qui installe une version plus récente."
-                ]
-            },
-
-            {
-                heading: "3. Comprendre le gestionnaire de paquets",
-                paragraphs: [
-                    "Un gestionnaire de paquets est un outil chargé de rechercher, télécharger, installer, mettre à jour et supprimer des logiciels.",
-                    "Sans gestionnaire, tu devrais souvent rechercher les fichiers toi-même, vérifier leur compatibilité, comprendre leurs dépendances et effectuer manuellement plusieurs opérations. Cette méthode serait longue et augmenterait le risque d'erreur.",
-                    "Dans Termux, la commande pkg est une interface simplifiée destinée à faciliter la gestion des paquets. Elle s'appuie sur le système de gestion de paquets APT.",
-                    "APT est également utilisé dans plusieurs distributions Linux, notamment Debian et Ubuntu. Les commandes et les dépôts ne sont toutefois pas nécessairement identiques d'un environnement à l'autre.",
-                    "Tu peux rencontrer les deux commandes pkg et apt dans les tutoriels. Dans Termux, nous utiliserons principalement pkg pour les opérations courantes, car cette interface est adaptée à cet environnement."
-                ],
-                bullets: [
-                    "pkg est une interface pratique proposée par Termux.",
-                    "APT est le système sous-jacent de gestion des paquets.",
-                    "Les deux commandes permettent d'effectuer des opérations similaires.",
-                    "Il faut vérifier qu'un tutoriel correspond bien à Termux."
-                ]
-            },
-
-            {
-                heading: "4. Comprendre les dépôts logiciels",
-                paragraphs: [
-                    "Un dépôt logiciel, également appelé repository, est un espace en ligne qui contient des paquets et les informations permettant de les retrouver.",
-                    "Lorsque tu demandes l'installation d'un programme, Termux consulte les informations de ses dépôts, recherche le paquet correspondant, puis télécharge les fichiers nécessaires.",
-                    "Les dépôts évitent de devoir chercher chaque logiciel sur des sites inconnus. Ils permettent aussi de distribuer des versions compatibles avec l'environnement Termux.",
-                    "Un dépôt peut être temporairement indisponible, lent ou inaccessible à cause d'une connexion Internet instable. Dans ce cas, l'installation peut échouer même si le nom du paquet est correct.",
-                    "Il est important de privilégier les dépôts officiels et les sources fiables. Ne remplace pas les adresses des dépôts par des adresses trouvées au hasard dans un commentaire ou une vidéo."
-                ],
-                bullets: [
-                    "Un dépôt héberge des paquets et leurs informations.",
-                    "Le gestionnaire consulte les dépôts pour trouver les logiciels.",
-                    "Une connexion Internet est généralement nécessaire.",
-                    "Un dépôt indisponible peut provoquer une erreur de téléchargement."
-                ]
-            },
-
-            {
-                heading: "5. Actualiser la liste des paquets",
-                paragraphs: [
-                    "Avant d'installer un programme, il est recommandé d'actualiser les informations concernant les paquets disponibles.",
-                    "Cette opération permet au gestionnaire de récupérer les informations les plus récentes publiées dans les dépôts configurés.",
-                    "Attention : actualiser la liste des paquets et mettre à jour les logiciels installés sont deux opérations différentes. La première actualise les informations du catalogue. La seconde installe les nouvelles versions des logiciels déjà présents.",
-                    "Dans Termux, la commande utilisée est pkg update. Elle demande au gestionnaire de consulter les dépôts et de récupérer les informations actualisées.",
-                    "Après avoir exécuté cette commande, attends que l'opération se termine. Ne ferme pas Termux pendant le téléchargement des informations."
-                ],
-                bullets: [
-                    "Commande : pkg update",
-                    "Cette commande actualise les informations des dépôts.",
-                    "Elle ne signifie pas que tous les logiciels sont déjà mis à jour.",
-                    "Une connexion Internet fonctionnelle est nécessaire."
-                ]
-            },
-
-            {
-                heading: "6. Mettre à jour les paquets installés",
-                paragraphs: [
-                    "Après avoir actualisé la liste des paquets, tu peux mettre à jour les logiciels présents dans ton environnement.",
-                    "La commande pkg upgrade vérifie les versions installées et propose les mises à jour disponibles.",
-                    "Pendant l'opération, Termux peut afficher une liste de paquets à télécharger, la quantité de données nécessaire et une demande de confirmation.",
-                    "Lis les informations affichées avant de confirmer. Si le gestionnaire te demande de poursuivre, tu peux généralement répondre par y puis appuyer sur Entrée pour accepter.",
-                    "Ne ferme pas brutalement Termux pendant une installation ou une mise à jour. Une interruption peut laisser certains fichiers dans un état incomplet."
-                ],
-                bullets: [
-                    "Commande : pkg upgrade",
-                    "Lis les informations avant de confirmer.",
-                    "Prévois une connexion stable.",
-                    "Évite d'interrompre une mise à jour en cours."
-                ]
-            },
-
-            {
-                heading: "7. La différence entre update et upgrade",
-                paragraphs: [
-                    "Ces deux mots se ressemblent, mais ils désignent des opérations différentes.",
-                    "update signifie actualiser les informations des dépôts. Le gestionnaire apprend quelles versions sont actuellement disponibles.",
-                    "upgrade signifie mettre à niveau les paquets déjà installés. Le gestionnaire peut alors télécharger et installer des versions plus récentes.",
-                    "Une méthode simple consiste à retenir cette distinction : update actualise le catalogue, tandis que upgrade met à niveau les logiciels.",
-                    "Dans notre travail quotidien, nous utiliserons souvent les deux commandes dans cet ordre : d'abord pkg update, puis pkg upgrade."
-                ],
-                bullets: [
-                    "pkg update : actualiser les informations des dépôts.",
-                    "pkg upgrade : mettre à jour les paquets installés.",
-                    "L'ordre habituel est update puis upgrade.",
-                    "Les deux commandes ne sont pas interchangeables."
-                ]
-            },
-
-            {
-                heading: "8. Installer un programme",
-                paragraphs: [
-                    "Pour installer un logiciel, tu utilises généralement la commande pkg install suivie du nom du paquet.",
-                    "Par exemple, pour installer Nano, un éditeur de texte utilisable dans le terminal, tu peux saisir pkg install nano.",
-                    "Le gestionnaire recherche le paquet, vérifie les dépendances et affiche les opérations qu'il souhaite effectuer.",
-                    "Il peut te demander une confirmation. Lis le résumé avant de répondre. Une fois l'installation terminée, tu peux vérifier que le programme est disponible en utilisant sa commande.",
-                    "Dans notre exemple, tu peux lancer nano pour ouvrir l'éditeur. Pour quitter Nano, utilise généralement Ctrl+X. Sur certains claviers virtuels Android, les touches de contrôle sont accessibles depuis la barre supplémentaire de Termux."
-                ],
-                bullets: [
-                    "Forme générale : pkg install nom-du-paquet",
-                    "Exemple : pkg install nano",
-                    "Le gestionnaire installe aussi les dépendances nécessaires.",
-                    "Vérifie ensuite que le programme fonctionne."
-                ]
-            },
-
-            {
-                heading: "9. Installer Python et Git",
-                paragraphs: [
-                    "Python est un langage de programmation polyvalent. Il est utilisé pour développer des scripts, automatiser des tâches, créer des applications et travailler sur des projets liés à l'intelligence artificielle.",
-                    "Git est un système de gestion de versions. Il permet de suivre les modifications d'un projet, de conserver un historique et de collaborer avec d'autres développeurs.",
-                    "Nous installerons ces outils dans une leçon pratique ultérieure, mais tu dois déjà comprendre leur méthode d'installation.",
-                    "Pour installer Python, la commande est pkg install python. Pour installer Git, la commande est pkg install git.",
-                    "Tu n'es pas obligé d'installer tous les outils possibles. Installe uniquement ceux dont tu as besoin, afin d'éviter d'encombrer ton téléphone et de consommer inutilement ton espace de stockage."
-                ],
-                bullets: [
-                    "Python : pkg install python",
-                    "Git : pkg install git",
-                    "Nano : pkg install nano",
-                    "N'installe pas des dizaines de paquets sans connaître leur utilité."
-                ]
-            },
-
-            {
-                heading: "10. Rechercher et consulter les informations d'un paquet",
-                paragraphs: [
-                    "Avant d'installer un logiciel, tu peux rechercher son nom dans les dépôts. Cela permet de vérifier si le paquet existe sous ce nom.",
-                    "La commande pkg search suivie d'un terme permet de rechercher des paquets correspondants.",
-                    "Par exemple, pkg search python recherche les paquets dont le nom ou les informations correspondent au terme Python.",
-                    "Tu peux également consulter les informations d'un paquet avec pkg show suivi de son nom. Cela permet notamment d'obtenir des renseignements sur le paquet disponible.",
-                    "Ces commandes sont utiles lorsque tu hésites entre plusieurs outils ou que tu veux vérifier le nom exact d'un paquet."
-                ],
-                bullets: [
-                    "Recherche : pkg search nom",
-                    "Informations : pkg show nom",
-                    "Vérifie le nom exact avant l'installation.",
-                    "Lis la description pour comprendre le rôle du paquet."
-                ]
-            },
-
-            {
-                heading: "11. Supprimer un paquet",
-                paragraphs: [
-                    "Il arrive qu'un logiciel ne soit plus utile. Tu peux alors le supprimer pour libérer de l'espace ou simplifier ton environnement.",
-                    "La commande pkg uninstall suivie du nom du paquet permet de désinstaller un programme.",
-                    "Par exemple, pkg uninstall nano demande la suppression du paquet Nano.",
-                    "Avant de confirmer, lis attentivement les informations affichées. Vérifie que tu ne supprimes pas un outil dont un autre programme dépend.",
-                    "La suppression d'un logiciel n'est pas une opération à effectuer au hasard. Si tu ne sais pas à quoi sert un paquet, recherche d'abord des informations fiables."
-                ],
-                bullets: [
-                    "Forme générale : pkg uninstall nom-du-paquet",
-                    "Exemple : pkg uninstall nano",
-                    "Lis la liste des éléments concernés.",
-                    "Ne supprime pas un paquet système sans comprendre son rôle."
-                ]
-            },
-
-            {
-                heading: "12. Les erreurs courantes et leurs solutions",
-                paragraphs: [
-                    "Une installation peut échouer pour plusieurs raisons. La première est une connexion Internet absente ou instable. Vérifie que ton téléphone peut accéder à Internet.",
-                    "Une autre possibilité est l'indisponibilité temporaire d'un dépôt. Attends un moment et réessaie, sans modifier au hasard les paramètres du dépôt.",
-                    "Une erreur indiquant qu'un paquet est introuvable peut être liée à un nom incorrect ou à une liste de paquets qui n'a pas été actualisée. Vérifie l'orthographe et exécute pkg update.",
-                    "Si Termux manque d'espace de stockage, le téléchargement ou l'installation peut échouer. Supprime uniquement les fichiers dont tu n'as plus besoin et vérifie l'espace disponible.",
-                    "Enfin, certaines commandes copiées depuis des tutoriels peuvent ne plus correspondre à la version actuelle de Termux. Consulte l'aide et les sources officielles avant de suivre une procédure inconnue."
-                ],
-                bullets: [
-                    "Erreur réseau : vérifier la connexion Internet.",
-                    "Paquet introuvable : vérifier le nom et actualiser la liste.",
-                    "Dépôt inaccessible : patienter et réessayer plus tard.",
-                    "Espace insuffisant : libérer prudemment du stockage.",
-                    "Commande inconnue : consulter l'aide et vérifier la documentation."
-                ]
-            },
-
-            {
-                heading: "13. Sécurité et bonnes habitudes",
-                paragraphs: [
-                    "La gestion des paquets touche directement à ton environnement informatique. Il est donc important de prendre de bonnes habitudes dès le début.",
-                    "Privilégie les dépôts officiels de Termux. Évite les commandes provenant de sources inconnues, surtout lorsqu'elles téléchargent un script puis l'exécutent immédiatement.",
-                    "Ne copie jamais une commande simplement parce qu'une vidéo la présente comme indispensable. Cherche à comprendre ce qu'elle fait, quels fichiers elle modifie et quelles permissions elle demande.",
-                    "Ne cherche pas à obtenir les droits root pour chaque opération. La plupart des apprentissages de cette formation peuvent être réalisés sans root.",
-                    "Enfin, garde ton environnement raisonnablement à jour et installe les outils progressivement. Un bon technicien ne se contente pas d'exécuter des commandes : il comprend leurs effets."
-                ],
-                bullets: [
-                    "Utilise des sources fiables.",
-                    "Comprends une commande avant de l'exécuter.",
-                    "Évite les scripts inconnus exécutés à l'aveugle.",
-                    "N'installe que les outils utiles à tes objectifs.",
-                    "Conserve une approche progressive et prudente."
-                ]
-            }
-        ],
-
-        practicalWork: {
-            title: "Atelier prat
+        ]
+    };
+
+    if (typeof lessons !== "undefined" && Array.isArray(lessons)) {
+        const existingIndex = lessons.findIndex(
+            item => item.id === lesson.id
+        );
+
+        if (existingIndex >= 0) {
+            lessons[existingIndex] = lesson;
+        } else {
+            lessons.push(lesson);
+        }
+    }
+
+    if (typeof window !== "undefined") {
+        window.termuxLesson03 = lesson;
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+        module.exports = lesson;
+    }
+})();
